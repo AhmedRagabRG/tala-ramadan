@@ -112,28 +112,20 @@
       el.hidden = !count;
     });
   }
-  async function loadCartCount() {
+  /* The rendered cart section is the one source for the drawer, the count and the cart data:
+     GET /cart.js answers 404 "Cart unavailable" on real stores. */
+  async function refreshCartDrawer() {
     try {
-      const res = await fetch(`${routes.cart}.js`, { headers: { Accept: "application/json" } });
-      const cart = await res.json();
-      setCartCount(cart.item_count || 0);
+      const res = await fetch(`${routes.cart}?section_id=cart-drawer`, { headers: { Accept: "text/html" }, cache: "no-store" });
+      if (!res.ok) return;
+      const fresh = $("[data-cart-drawer-content]", new DOMParser().parseFromString(await res.text(), "text/html"));
+      if (!fresh) return;
+      const cart = JSON.parse($("[data-cart-json]", fresh).textContent);
+      const current = $("#CartDrawer [data-cart-drawer-content]");
+      if (current) current.replaceWith(fresh);
+      setCartCount(cart.item_count);
       window.tw.cart = cart;
       document.dispatchEvent(new CustomEvent("tw:cart", { detail: cart }));
-    } catch (_) { /* the count is a hint, never block the page */ }
-  }
-  async function refreshCartDrawer() {
-    const drawer = document.getElementById("CartDrawer");
-    if (!drawer) return;
-    try {
-      const res = await fetch(`${routes.cart}?section_id=cart-drawer`, { headers: { Accept: "text/html" } });
-      if (!res.ok) return;
-      const html = await res.text();
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const fresh = $("[data-cart-drawer-content]", doc);
-      const current = $("[data-cart-drawer-content]", drawer);
-      if (fresh && current) current.replaceWith(fresh);
-      const count = fresh && fresh.getAttribute("data-item-count");
-      if (count != null) setCartCount(Number(count));
     } catch (_) { /* keep the old contents */ }
   }
   async function changeLine(key, quantity) {
@@ -152,7 +144,7 @@
     const fresh = $("[data-cart-page]", new DOMParser().parseFromString(await res.text(), "text/html"));
     if (fresh) page.replaceWith(fresh);
   }
-  const refresh = async () => { await Promise.all([refreshCartDrawer(), refreshCartPage()]); await loadCartCount(); };
+  const refresh = async () => { await Promise.all([refreshCartDrawer(), refreshCartPage()]); };
   /* One cart change at a time: on a slow connection an older reply must never overwrite a newer cart. */
   let queue = Promise.resolve();
   const inTurn = (work) => { const run = queue.then(work); queue = run.catch(() => {}); return run; };
@@ -168,7 +160,7 @@
         await changeLine(btn.getAttribute("data-key"), Number(btn.getAttribute("data-quantity")));
         await refresh();
       });
-    } catch (_) { /* the receipt still shows the last saved cart */ }
+    } catch (_) { document.dispatchEvent(new Event("tw:cart-error")); /* the receipt still shows the last saved cart */ }
     btn.classList.remove("is-loading");
   });
 
@@ -355,5 +347,5 @@
     $$(".reveal").forEach((el) => el.classList.add("is-visible"));
   }
 
-  loadCartCount();
+  refreshCartDrawer();
 })();

@@ -16,6 +16,7 @@
 
   let toastTimer;
   function toast(text, url) {
+    $("#Toast").classList.remove("err");
     const el = $("#Toast");
     const link = $("[data-toast-link]", el);
     $("[data-toast-text]", el).textContent = text;
@@ -171,6 +172,7 @@
     $("[data-bar-ship]", el).textContent = !freeShipping ? "" : left > 0 ? strings.shipLeft.replace("[amount]", price(left)) : strings.shipFree;
     $("[data-bar-fill]", el).style.width = freeShipping ? `${Math.min(100, (cart.total_price / freeShipping) * 100)}%` : 0;
   }
+  document.addEventListener("tw:cart-error", () => { toast(strings.cartError); $("#Toast").classList.add("err"); });
   document.addEventListener("tw:cart", (e) => { cart = e.detail; syncCards(); bar(); suggest(); });
   if (window.tw.cart) { cart = window.tw.cart; syncCards(); bar(); suggest(); }
 

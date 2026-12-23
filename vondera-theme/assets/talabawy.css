@@ -18,7 +18,7 @@
 .tws .step b{min-width:1.6em;text-align:center}
 .tws .prog{overflow:hidden;background:color-mix(in srgb,currentColor 14%,transparent)}
 .tws .prog span{display:block;height:100%;transition:width .4s}
-.tws .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tws .rail{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .tws .rail::-webkit-scrollbar{display:none}
 .tws .rail>*{flex:none;scroll-snap-align:start}
 .tw h1,.tw h2{font-weight:900;line-height:1.3}.tw h2{font-size:28px;color:var(--navy)}.tw h3{font-size:16px;font-weight:800;line-height:1.5}
@@ -293,7 +293,8 @@
 .toast{position:fixed;inset-inline:16px;bottom:88px;margin-inline:auto;max-width:430px;z-index:50;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px 16px;min-height:52px;font-size:14px;background:var(--navy);color:#fff;border:2px solid var(--gold);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
 .toast.on{opacity:1;visibility:visible;transform:none}
 .toast a{white-space:nowrap;font-weight:800;min-height:44px;display:flex;align-items:center;color:#fff}
-body.has-drawer .bb,body.has-drawer .stk,body.has-drawer .toast{visibility:hidden}
+body.has-drawer .bb,body.has-drawer .stk,body.has-drawer .toast:not(.err){visibility:hidden}
+.toast.err{z-index:1000}
 @media(min-width:700px){.tw .story--flip .si{order:2}.tw .footer>.page-width{padding-bottom:30px}.toast{bottom:24px}
   .bb{inset-inline:auto 20px;bottom:20px;width:320px;border:3px solid var(--gold)}.bb__fill{top:0}
   .tw .stall--page h1{font-size:42px}}

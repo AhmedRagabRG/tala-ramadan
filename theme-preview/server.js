@@ -115,6 +115,7 @@ http.createServer(async (req, res) => {
       else body = Object.fromEntries(new URLSearchParams(raw));
     }
     if (P.startsWith('/cart') && process.env.SLOW) await new Promise((r) => setTimeout(r, Math.random() * Number(process.env.SLOW))); // SLOW=600: uneven mobile connection
+    if (P === '/cart.js' && req.headers['sec-fetch-mode']) return J({ status: 404, message: 'Cart unavailable' }, 404); // as real stores answer; only test.js may read it
     if (P === '/cart.js') return J(cartOf(s));
     if (P === '/cart/add.js' || P === '/cart/add') { const items = body.items || [{ id: body.id, quantity: body.quantity }]; const ok = items.every((i) => add(s, i.id, Number(i.quantity || 1))); return P.endsWith('.js') ? J(ok ? { items } : { status: 422, description: 'المنتج ده خلص' }, ok ? 200 : 422) : send(302, '', 'text/plain', { location: '/cart' }); }
     if (P === '/cart/change.js') { change(s, body.id, Number(body.quantity)); return J(cartOf(s)); }

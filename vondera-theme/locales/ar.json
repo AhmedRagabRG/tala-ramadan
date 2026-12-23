@@ -112,7 +112,8 @@
     "in_cart": "في السلة",
     "see_cart": "شوف السلة",
     "added_named": "اتضاف: {{ title }}",
-    "remove_named": "شيل {{ title }}"
+    "remove_named": "شيل {{ title }}",
+    "change_error": "السلة ماتغيّرتش. جرّب تاني."
   },
   "pagination": {
     "label": "التنقل بين الصفحات",

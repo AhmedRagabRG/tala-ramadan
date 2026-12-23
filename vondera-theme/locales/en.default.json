@@ -112,7 +112,8 @@
     "in_cart": "in cart",
     "see_cart": "See cart",
     "added_named": "Added: {{ title }}",
-    "remove_named": "Remove {{ title }}"
+    "remove_named": "Remove {{ title }}",
+    "change_error": "Your cart didn't change. Please try again."
   },
   "pagination": {
     "label": "Pagination",
