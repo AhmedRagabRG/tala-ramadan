@@ -1,0 +1,13 @@
+{%- comment -%}
+  Prints a price. Params: amount (cents).
+  Theme settings › Prices: "arabic" prints ٤٢٠ جنيه on Arabic pages. "standard" keeps Vondera's own format, which
+  the currency picker needs, so use it if the store ever sells in more than one currency.
+{%- endcomment -%}
+{%- assign tw_lang = localization.language.iso_code | default: 'en' | slice: 0, 2 -%}
+{%- assign tw_text = amount | money -%}
+{%- if settings.price_style == 'arabic' and tw_lang == 'ar' and tw_text contains 'EGP' -%}
+  {%- assign tw_num = tw_text | remove: 'EGP' | strip | remove: '.00' | replace: ',', '٬' | replace: '.', '٫' | replace: '0', '٠' | replace: '1', '١' | replace: '2', '٢' | replace: '3', '٣' | replace: '4', '٤' | replace: '5', '٥' | replace: '6', '٦' | replace: '7', '٧' | replace: '8', '٨' | replace: '9', '٩' -%}
+  <span class="m"><b>{{ tw_num }}</b> <i>جنيه</i></span>
+{%- else -%}
+  <span class="m">{{ tw_text }}</span>
+{%- endif -%}

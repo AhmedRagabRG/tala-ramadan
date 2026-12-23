@@ -1,0 +1,57 @@
+{%- comment -%}
+  "Take the set" and "from the same shop" on the product page. Both come from one recommendations request, where the
+  merchant's upsell picks come first: the first three make the set, the rest fill the stall.
+  The page renders the headings and the current product; theme JS fills [data-rec-set] and [data-rec-grid].
+{%- endcomment -%}
+{%- assign rec_url = routes.product_recommendations_url | append: '?section_id=tw-companions&product_id=' | append: product.id | append: '&limit=7' -%}
+<div class="tws" data-companions data-url="{{ rec_url }}">
+  <section class="fbs" data-set data-rec-part hidden>
+    <h2>{{ section.settings.set_heading | escape }}</h2>
+    <div class="fb">
+      {%- if product != blank and product.available -%}
+        {%- assign own = product.selected_or_first_available_variant -%}
+        {%- assign own_image = product.featured_media.preview_image | default: product.featured_image -%}
+        <label data-set-item data-current data-id="{{ own.id }}" data-cents="{{ own.price }}">
+          {%- if own_image != blank -%}{%- render 'image', image: own_image, alt: '', sizes: '130px', widths: '180,360', class: 'cut' -%}{%- endif -%}
+          <b>{{ product.title | escape }}</b><span data-set-price>{%- render 'money', amount: own.price -%}</span><input type="checkbox" checked>
+        </label>
+      {%- endif -%}
+      <div class="fb__more" data-rec-set>
+        {%- if recommendations.performed -%}
+          {%- for item in recommendations.products limit: 3 -%}
+            {%- if item.available -%}
+              {%- assign item_variant = item.selected_or_first_available_variant -%}
+              {%- assign item_image = item.featured_media.preview_image | default: item.featured_image -%}
+              <em aria-hidden="true">+</em>
+              <label data-set-item data-id="{{ item_variant.id }}" data-cents="{{ item_variant.price | default: item.price }}">
+                {%- if item_image != blank -%}{%- render 'image', image: item_image, alt: '', sizes: '130px', widths: '180,360', class: 'cut' -%}{%- endif -%}
+                <b>{{ item.title | escape }}</b><span>{%- render 'money', amount: item_variant.price -%}</span><input type="checkbox" checked>
+              </label>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+    <button type="button" class="cta" data-take-set>{{ 'products.take_all' | t }} <span data-set-total></span></button>
+  </section>
+  <section class="stall" data-rec-part hidden>
+    <div class="awn" aria-hidden="true"></div>
+    <div class="sh1"><h2>{{ section.settings.grid_heading | escape }}</h2></div>
+    <div class="g" data-rec-grid>
+      {%- if recommendations.performed -%}
+        {%- for item in recommendations.products offset: 3 -%}{%- render 'product-card', product: item, sizes: '(min-width: 1000px) 290px, 48vw' -%}{%- endfor -%}
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Set and related products",
+  "settings": [
+    { "type": "paragraph", "content": "Products come from the upsell products you pick on each product in Vondera, then from similar products." },
+    { "type": "text", "id": "set_heading", "label": "Set heading", "default": "خد الطقم على بعضه" },
+    { "type": "text", "id": "grid_heading", "label": "Related heading", "default": "من نفس الدكان" }
+  ]
+}
+{% endschema %}

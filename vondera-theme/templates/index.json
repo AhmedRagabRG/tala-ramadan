@@ -1,0 +1,155 @@
+{
+  "sections": {
+    "hero": {
+      "type": "tw-hero",
+      "settings": {}
+    },
+    "market": {
+      "type": "tw-market",
+      "blocks": {
+        "d1": {
+          "type": "door",
+          "settings": {
+            "art": "lanterns",
+            "label": "فوانيس",
+            "title": "فوانيس رمضان"
+          }
+        },
+        "d2": {
+          "type": "door",
+          "settings": {
+            "art": "lighting",
+            "label": "إضاءة",
+            "title": "إضاءة رمضان"
+          }
+        },
+        "d3": {
+          "type": "door",
+          "settings": {
+            "art": "home",
+            "label": "ديكور البيت",
+            "title": "ديكور البيت"
+          }
+        },
+        "d4": {
+          "type": "door",
+          "settings": {
+            "art": "table",
+            "label": "السفرة",
+            "title": "سفرة رمضان"
+          }
+        },
+        "d5": {
+          "type": "door",
+          "settings": {
+            "art": "textiles",
+            "label": "خيامية",
+            "title": "خيامية ومفروشات"
+          }
+        },
+        "d6": {
+          "type": "door",
+          "settings": {
+            "art": "boxes",
+            "label": "بوكسات",
+            "title": "بوكسات رمضان"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "settings": {}
+    },
+    "story": {
+      "type": "tw-story",
+      "settings": {}
+    },
+    "boxes": {
+      "type": "tw-boxes",
+      "settings": {}
+    },
+    "promises": {
+      "type": "tw-promises",
+      "blocks": {
+        "p1": {
+          "type": "promise",
+          "settings": {
+            "icon": "cash",
+            "title": "الدفع عند الاستلام",
+            "text": "ادفع كاش لما طلبك يوصل"
+          }
+        },
+        "p2": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "title": "توصيل لكل المحافظات",
+            "text": "من يومين لـ ٥ أيام شغل"
+          }
+        },
+        "p3": {
+          "type": "promise",
+          "settings": {
+            "icon": "return",
+            "title": "استبدال خلال ١٤ يوم",
+            "text": "لو في أي مشكلة في المنتج"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "بتوصّلوا فين وبياخد قد إيه؟",
+            "answer": "<p>بنوصّل لكل محافظات مصر. القاهرة والجيزة من يومين لـ ٣ أيام شغل، وباقي المحافظات من ٣ لـ ٥ أيام.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "ينفع أدفع لما الطلب يوصل؟",
+            "answer": "<p>أيوه. اختار «الدفع عند الاستلام» في صفحة إتمام الطلب، وادفع كاش للمندوب.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "لو المنتج وصل مكسور؟",
+            "answer": "<p>صوّره وابعتلنا خلال ١٤ يوم من الاستلام، ونبدّلهولك أو نرجّعلك فلوسك.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "بتسأل؟ إحنا بنجاوب"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "market",
+    "story",
+    "boxes",
+    "promises",
+    "faq"
+  ]
+}

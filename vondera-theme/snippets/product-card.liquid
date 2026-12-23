@@ -1,0 +1,21 @@
+{%- comment -%} Shop-window product card. Params: product, sizes, loading. {%- endcomment -%}
+{%- if product != blank -%}
+  {%- assign card_image = product.featured_media.preview_image | default: product.featured_image -%}
+  {%- assign card_variant = product.selected_or_first_available_variant -%}
+  {%- assign card_price = card_variant.price | default: product.price -%}
+  {%- assign card_was = card_variant.compare_at_price | default: product.compare_at_price -%}
+  <article class="k tws" data-card>
+    <div class="im">
+      <a class="win" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+        {%- if card_image != blank -%}{%- render 'image', image: card_image, alt: '', sizes: sizes, loading: loading, class: 'cut', widths: '240,360,540,720' -%}{%- endif -%}
+      </a>
+      <span class="tag" data-card-price>{%- render 'money', amount: card_price -%}</span>
+      {%- if shop.customer_accounts_enabled -%}
+        <button type="button" class="card__wishlist" data-vd-wishlist data-product-id="{{ product.id }}" aria-pressed="false" aria-label="{{ 'products.wishlist_add' | t }}" data-label-add="{{ 'products.wishlist_add' | t }}" data-label-remove="{{ 'products.wishlist_remove' | t }}" hidden>{%- render 'icon', name: 'heart' -%}</button>
+      {%- endif -%}
+    </div>
+    <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {%- if card_was and card_was > card_price -%}<p class="wa" data-card-was>{{ 'products.instead_of' | t }} <s>{%- render 'money', amount: card_was -%}</s></p>{%- endif -%}
+    <div class="ka">{%- render 'quick-add', product: product -%}</div>
+  </article>
+{%- endif -%}

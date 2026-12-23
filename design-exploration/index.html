@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talabawy Ramadan store concepts</title>
+<meta name="claude:search" content="Design workspace with five interactive storefront concepts for Talabawy, an Arabic Ramadan decorations store. Switch concept, screen and device, shop with a working cart, preview checkout, compare concepts side by side, and read each design system and the recommendation. UX prototype review, e-commerce mockups.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=Alexandria:wght@200;300;500;700&family=Cairo:wght@400;600;900&family=Tajawal:wght@500;900&display=swap">
+<link rel="stylesheet" href="ws.css">
+</head>
+<body>
+<header class="top"><b>Talabawy concepts</b><nav class="scroll" aria-label="Workspace">
+<button data-v="overview">Overview</button><button data-v="prototype">Prototype</button><button data-v="compare">Compare</button><button data-v="systems">Design systems</button><button data-v="checkout">Checkout</button><button data-v="recommendation">Recommendation</button></nav></header>
+
+<main>
+<section class="view" id="v-overview">
+  <div class="intro"><h1>Five ways to sell Ramadan</h1><p>Same 20 products, same prices, same store rules. Only the design changes, so you are comparing the designs. Choose one to open it as a working shop.</p></div>
+  <div class="five scroll" id="five"></div>
+  <div id="cons"></div>
+  <div class="pad"><p class="lead"><span>Products, prices, store policies and the customer in checkout are samples. All photos are AI-generated stand-ins for your own product photography. There are no reviews, sales counts or countdowns anywhere, because there is no real data behind them yet.</span></p></div>
+</section>
+
+<section class="view tool" id="v-prototype" hidden>
+  <div class="bar"><div class="seg scroll" id="p-con" role="group" aria-label="Concept"></div><div class="seg scroll" id="p-dev" role="group" aria-label="Screen width"></div></div>
+  <div class="bar"><div class="seg scroll" id="p-scr" role="group" aria-label="Page"></div><div class="end"><button class="btn o" id="p-cart">Empty the cart</button></div></div>
+  <div class="stage" id="p-stage"></div>
+</section>
+
+<section class="view" id="v-compare" hidden>
+  <div class="tool">
+    <div class="bar"><div class="seg scroll" id="c-con" role="group" aria-label="Concepts to compare"></div><div class="seg scroll" id="c-dev" role="group" aria-label="Screen width"></div></div>
+    <div class="bar"><div class="seg scroll" id="c-scr" role="group" aria-label="Page"></div><p class="end">One cart is shared. Move in one and the others follow.</p></div>
+    <div class="stage" id="c-stage"></div>
+  </div>
+  <div class="pad">
+    <h2>Measured on a 390 × 844 phone</h2>
+    <p class="lead"><span>Taken from the prototypes themselves. In all five, every one of the 20 products can be added to the cart from the homepage.</span></p>
+    <div class="sc" id="measured"></div>
+  </div>
+  <div class="pad" style="padding-top:0">
+    <h2>My scores, out of five</h2>
+    <p class="lead"><span>These are my design judgement, not test results. No real shoppers have used these yet.</span></p>
+    <div class="sc" id="scores"></div>
+  </div>
+  <div class="pad" style="padding-top:0"><h2>How they differ</h2><table class="stack" style="margin-top:14px"><thead><tr><th>Concept</th><th>How people browse</th><th>Product card</th><th>Product page</th><th>Cart</th></tr></thead><tbody id="differ"></tbody></table></div>
+</section>
+
+<section class="view" id="v-systems" hidden>
+  <div class="pad" style="padding-bottom:10px"><h1>Design systems</h1><p class="lead"><span>Colours, type and components taken from the working prototypes. Contrast is calculated from the colours shown; body text needs at least 4.5.</span></p><div class="jump scroll" id="jump"></div></div>
+  <div id="sys"></div>
+  <div class="pad" id="theme">
+    <h2>How any of these becomes a Shopify theme</h2>
+    <p class="lead"><span>Nothing here is theme code. Every part was drawn so it can become an Online Store 2.0 section that you edit in the Theme Editor.</span></p>
+    <table class="stack" style="margin-top:14px"><thead><tr><th>Section</th><th>Blocks inside it</th><th>What you could change without code</th></tr></thead><tbody id="map"></tbody></table>
+  </div>
+</section>
+
+<section class="view" id="v-checkout" hidden>
+  <div class="pad"><div class="duo"><div>
+    <h1>Checkout belongs to Shopify</h1>
+    <p class="lead"><span>The layout is the same in all five concepts because Shopify controls it. Your logo, colours and fonts carry over. Fill in the form and place the sample order: nothing is sent or saved.</span></p>
+    <h2>On standard plans</h2>
+    <ul class="plain">
+      <li>Your logo, accent and button colours, and a font from Shopify's list. <a href="https://bsscommerce.com/services/blog/shopify-plus-custom-checkout">Third-party plan comparison</a></li>
+      <li>Arabic checkout, laid out right to left when Arabic is the store language. <a href="https://changelog.shopify.com/posts/admin-now-available-in-3-new-languages">Shopify changelog</a></li>
+      <li>App blocks on the thank-you and order-status pages, on every plan except Starter. <a href="https://shopify.dev/docs/api/checkout-extensions">Shopify docs</a></li>
+      <li>Cash on delivery, set up as a manual payment method.</li>
+      <li>Online payment through an Egyptian provider, such as <a href="https://www.intellinews.com/paymob-launches-integrated-e-payment-services-in-partnership-with-shopify-336393">Paymob</a> or <a href="https://developers.kashier.io/docs/plugins/shopify">Kashier</a>. Customers pay on the provider's page and come back.</li>
+    </ul>
+    <h2>Only on Shopify Plus</h2>
+    <ul class="plain">
+      <li>Custom blocks inside the information, shipping and payment steps, such as an upsell or a delivery-date picker. <a href="https://shopify.dev/docs/apps/build/checkout/technologies">Shopify docs</a></li>
+      <li>Deeper styling, such as corner shapes and section colours, through the checkout branding API.</li>
+    </ul>
+    <p class="lead"><span>None of the five concepts needs Plus.</span></p>
+    <h2>To confirm on a test store before building</h2>
+    <ul class="plain">
+      <li>The Egyptian governorate list and the exact Arabic wording. My labels are Egyptian Arabic; Shopify's default ones are more formal and can be edited.</li>
+      <li>The 11-digit mobile check. The prototype enforces it, but Shopify may only check that the field is filled.</li>
+      <li>"Buy 3 of the same, save 10%". Shopify's own quantity discount may need one discount for each product, or an app.</li>
+      <li>Customer account pages. Merchants have <a href="https://community.shopify.com/t/new-customer-accounts-pages-do-not-support-rtl/621413">reported right-to-left problems</a> there. Guest checkout avoids them.</li>
+    </ul>
+  </div><div id="k-stage"></div></div></div>
+</section>
+
+<section class="view" id="v-recommendation" hidden>
+  <div class="pad pick"><div><div><h1>Build Authentic Egyptian Ramadan <span lang="ar">رمضان المصري الأصيل</span></h1>
+    <p>Then give it the buying tools of the Conversion-First concept.</p>
+    <p>Someone scrolling Facebook in the weeks before Ramadan will probably pass several shops selling a similar brass fanous. This is the one they would recognise as Egyptian before reading a word, and remember when they come back to buy. It is also a full shop: 16 products in one grid, four boxes, and large buttons with a price on every card.</p>
+    <div class="act"><button class="btn" data-open="2">Open the prototype</button><button class="btn o" id="r-cmp">Compare it with Conversion-First</button></div></div>
+    <div class="sh"><img src="img/w/c2-phone.webp" alt="Authentic Egyptian Ramadan homepage on a phone" loading="lazy" width="585" height="1266"><img src="img/w/c2-drawer.webp" alt="Its cart, drawn as a paper receipt" loading="lazy" width="585" height="1266"></div></div></div>
+  <div class="pad"><h2>What I would change before building it</h2>
+    <div class="graft">
+      <div><h3>Show products sooner</h3><p>The first add button is 1.7 phone screens down, against 0.7 in Conversion-First. Shorten the street photo and put two products beside the doors.</p></div>
+      <div><h3>Add search and category chips</h3><p>Take both from Conversion-First. The doors stay as the way in; the chips stay on screen while people scroll.</p></div>
+      <div><h3>Free-shipping progress in the bottom bar</h3><p>The bar now shows only the item count and total. Conversion-First also shows how much is left to reach free shipping.</p></div>
+      <div><h3>One, two or three pieces</h3><p>Take the quantity choice from the Conversion-First product page, where the 10% saving is shown before adding.</p></div>
+      <div><h3>"Complete this room" lists</h3><p>Take these from Cozy Family. They suggest what is missing, which is a helpful way to raise the order value.</p></div>
+    </div></div>
+  <div class="pad" style="padding-top:0"><h2>Why not the others</h2>
+    <div class="graft">
+      <div><h3>Conversion-First is the close second</h3><p>It is the fastest to shop and the safest if most ads will show a single product and a price. But it looks like a marketplace, so it is easy to forget and easy to compare on price.</p></div>
+      <div><h3>Cozy Family</h3><p>Best at selling several items together. Its homepage is 13 phone screens long, which is a lot for ad traffic. It would make a good landing page for family ads.</p></div>
+      <div><h3>Modern Ramadan</h3><p>Clean and quick to understand, but quiet. It depends most on excellent product photography, and many home stores look similar.</p></div>
+      <div><h3>Luxury Nights</h3><p>The most striking images, and the slowest to buy from. It suits a small premium gift collection better than a 95 EGP garland.</p></div>
+    </div></div>
+  <div class="pad" style="padding-top:0"><h2>What would change my mind</h2><p class="lead"><span>Real behaviour. A useful first test is the same ad sent to two homepages, Authentic Egyptian and Conversion-First, comparing how many visitors add to the cart and how many order. If Conversion-First wins clearly, build that and keep the Egyptian look for the hero and packaging.</span></p>
+    <h2 style="margin-top:36px">Next step</h2><p class="lead"><span>Theme work has not started and waits for your approval. Tell me which concept to build, and which of the changes above to include.</span></p></div>
+</section>
+</main>
+<script src="ws.js"></script>
+</body>
+</html>

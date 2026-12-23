@@ -1,0 +1,42 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "الدكاكين",
+            "menu": "main-menu"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "محتاج مساعدة؟",
+            "menu": "footer"
+          }
+        },
+        "social": {
+          "type": "social",
+          "settings": {
+            "heading": "تابعنا"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help",
+        "social"
+      ],
+      "settings": {
+        "show_social": false
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

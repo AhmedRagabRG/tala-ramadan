@@ -1,0 +1,2 @@
+{%- comment -%} Moon and shop name. The name comes from Theme settings › Brand, else the store name. {%- endcomment -%}
+<span class="logo">{%- render 'icon', name: 'moon' -%}<span>{{ settings.brand_name | default: shop.name | escape }}</span></span>

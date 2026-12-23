@@ -1,0 +1,20 @@
+{%- comment -%} Rows for "complete the decoration" in the cart. Theme JS requests it for the first cart product and hides products already in the cart. {%- endcomment -%}
+<div data-suggestions>
+  {%- if recommendations.performed -%}
+    {%- for item in recommendations.products -%}
+      {%- if item.available -%}
+        {%- assign s_variant = item.selected_or_first_available_variant -%}
+        {%- assign s_image = item.featured_media.preview_image | default: item.featured_image -%}
+        <article data-product-id="{{ item.id }}">
+          <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if s_image != blank -%}{%- render 'image', image: s_image, alt: '', sizes: '64px', widths: '128,192', class: 'cut' -%}{%- endif -%}</a>
+          <div><a href="{{ item.url }}">{{ item.title | escape }}</a>{%- render 'money', amount: s_variant.price -%}</div>
+          <button type="button" data-add-id="{{ s_variant.id }}" data-title="{{ item.title | escape }}" data-url="{{ item.url }}" aria-label="{{ 'products.add_named' | t: title: item.title }}">{%- render 'icon', name: 'plus' -%}</button>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart suggestions", "settings": [] }
+{% endschema %}

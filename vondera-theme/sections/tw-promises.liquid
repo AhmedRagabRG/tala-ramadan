@@ -1,0 +1,26 @@
+{%- if section.blocks.size > 0 -%}
+<section class="tr tws">
+  {%- for block in section.blocks -%}
+    <div data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>{%- render 'icon', name: block.settings.icon -%}<b>{{ block.settings.title | escape }}</b><span>{{ block.settings.text | escape }}</span></div>
+  {%- endfor -%}
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Promises",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "promise", "name": "Promise",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "cash", "options": [{ "value": "cash", "label": "Cash" }, { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Return" }, { "value": "shield", "label": "Shield" }, { "value": "chat", "label": "Chat" }, { "value": "gift", "label": "Gift" }] },
+        { "type": "text", "id": "title", "label": "Title", "default": "الدفع عند الاستلام" },
+        { "type": "text", "id": "text", "label": "Text", "default": "ادفع كاش لما طلبك يوصل" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Promises", "blocks": [{ "type": "promise" }] }]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+<section class="cp tws">
+  <h1>{{ 'cart.title' | t }}</h1>
+  <div class="{% if cart.item_count > 0 %}cg{% else %}em{% endif %}" data-cart-page>
+    {%- render 'receipt', full: true -%}
+    {%- if cart.item_count > 0 -%}<section class="mo" data-suggest="5" hidden><h2>{{ 'cart.complete' | t }}</h2><div data-suggest-list></div></section>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

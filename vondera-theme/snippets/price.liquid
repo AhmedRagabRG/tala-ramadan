@@ -1,0 +1,9 @@
+{%- comment -%} Product or variant price. Params: product, variant (optional). {%- endcomment -%}
+{%- assign target = variant | default: product.selected_or_first_available_variant -%}
+{%- assign current = target.price | default: product.price -%}
+{%- assign compare = target.compare_at_price | default: product.compare_at_price -%}
+<div class="pp">{%- render 'money', amount: current -%}</div>
+{%- if compare and compare > current -%}
+  {%- assign saved = compare | minus: current -%}
+  <p>{{ 'products.instead_of' | t }} <s>{%- render 'money', amount: compare -%}</s>{{ 'products.comma' | t }} {{ 'products.you_save' | t }} {% render 'money', amount: saved %}</p>
+{%- endif -%}

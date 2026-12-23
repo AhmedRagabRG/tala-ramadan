@@ -1,0 +1,1 @@
+{ "name": "talabawy-theme-preview", "private": true, "scripts": { "start": "node server.js" }, "dependencies": { "liquidjs": "^10.0.0" } }

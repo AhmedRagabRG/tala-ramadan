@@ -1,0 +1,36 @@
+{%- comment -%}
+  Theme tokens from settings. Fonts are Vondera font objects; the platform loads their files in content_for_header.
+{%- endcomment -%}
+{%- assign heading_font = settings.heading_font -%}
+{%- assign body_font = settings.body_font -%}
+<style>
+  @font-face { font-family: Cairo; font-weight: 200 1000; font-display: swap; src: url({{ 'cairo-arabic.woff2' | asset_url }}) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+  @font-face { font-family: Cairo; font-weight: 200 1000; font-display: swap; src: url({{ 'cairo-latin.woff2' | asset_url }}) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root {
+    --red: {{ settings.color_button | default: '#a51d2a' }};
+    --navy: {{ settings.color_navy | default: '#15284f' }};
+    --gold: {{ settings.color_gold | default: '#e0a336' }};
+    --paper: {{ settings.color_background | default: '#fbf1dc' }};
+    --ink: {{ settings.color_text | default: '#2a1a12' }};
+    --kh: url({{ 'khayameya.svg' | asset_url }});
+    --color-bg: {{ settings.color_background | default: '#ffffff' }};
+    --color-text: {{ settings.color_text | default: '#111827' }};
+    --color-muted: {{ settings.color_muted | default: '#6b7280' }};
+    --color-surface: {{ settings.color_surface | default: '#f5f5f4' }};
+    --color-border: {{ settings.color_border | default: '#e5e7eb' }};
+    --color-button: {{ settings.color_button | default: '#111827' }};
+    --color-button-text: {{ settings.color_button_text | default: '#ffffff' }};
+    --color-sale: {{ settings.color_sale | default: '#b91c1c' }};
+    --color-announcement: {{ settings.color_announcement | default: '#111827' }};
+    --color-announcement-text: {{ settings.color_announcement_text | default: '#ffffff' }};
+    --font-heading: {{ heading_font.family | default: 'Cairo' }}, system-ui, {{ heading_font.fallback_families | default: 'sans-serif' }};
+    --font-body: {{ body_font.family | default: 'IBM Plex Sans Arabic' }}, system-ui, {{ body_font.fallback_families | default: 'sans-serif' }};
+    --font-heading-weight: {{ settings.heading_weight | default: 600 }};
+    --heading-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
+    --page-width: {{ settings.page_width | default: 1280 }}px;
+    --radius: {{ settings.radius | default: 8 }}px;
+    --radius-button: {{ settings.button_radius | default: 8 }}px;
+    --card-ratio: 1 / 1;
+    --card-fit: contain;
+  }
+</style>

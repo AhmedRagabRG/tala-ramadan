@@ -1,0 +1,49 @@
+<!doctype html>
+{%- assign lang = localization.language.iso_code | default: 'en' | slice: 0, 2 -%}
+{%- if lang == 'ar' -%}{%- assign dir = 'rtl' -%}{%- else -%}{%- assign dir = 'ltr' -%}{%- endif -%}
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_background }}">
+  <title>{{ page_title | default: shop.name }}{% if page_title and page_title != shop.name %} – {{ shop.name }}{% endif %}</title>
+  {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {%- if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
+  {%- render 'head-styles' -%}
+  <link rel="preload" href="{{ 'cairo-arabic.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ 'base.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'talabawy.css' | asset_url }}">
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  <script src="{{ 'talabawy.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body class="tw template-{{ template.name }}">
+  <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+  {% sections 'header-group' %}
+  {%- if settings.show_garland -%}{%- render 'garland' -%}{%- endif -%}
+  <main id="MainContent" class="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  {%- if settings.cart_type == 'drawer' -%}
+    {% section 'cart-drawer' %}
+  {%- endif -%}
+  {%- unless template.name == 'cart' or template.name == 'product' -%}
+    <a class="bb" href="{{ routes.cart_url }}" data-open="CartDrawer" data-cart-bar hidden>
+      <span class="bb__fill" data-bar-fill></span>
+      <span>{%- render 'icon', name: 'cart' -%}<b data-bar-count></b> {{ 'cart.in_cart' | t }}</span><small data-bar-ship></small><b data-bar-total></b>
+    </a>
+  {%- endunless -%}
+  <div id="Toast" class="toast" role="status"><span data-toast-text></span><a href="{{ routes.cart_url }}" data-open="CartDrawer" data-toast-link>{{ 'cart.see_cart' | t }}</a></div>
+  {%- assign zero = 0 | money -%}
+  <script>
+    window.vdTheme = {
+      money: { arabic: {% if settings.price_style == 'arabic' and lang == 'ar' and zero contains 'EGP' %}true{% else %}false{% endif %}, zero: {{ zero | json }} },
+      freeShipping: {{ shop.vondera.cart.free_shipping_goal | default: 0 | times: 100 | json }},
+      routes: { cart: {{ routes.cart_url | json }}, cartAdd: {{ routes.cart_add_url | json }}, cartChange: {{ routes.cart_change_url | json }}, search: {{ routes.search_url | json }}, predictive: {{ routes.predictive_search_url | json }}, recommendations: {{ routes.product_recommendations_url | json }} },
+      cartType: {{ settings.cart_type | json }},
+      strings: { added: {{ 'cart.added' | t | json }}, error: {{ 'cart.error' | t | json }}, soldOut: {{ 'products.sold_out' | t | json }}, unavailable: {{ 'products.unavailable' | t | json }}, addToCart: {{ 'products.add_to_cart' | t | json }}, noResults: {{ 'search.no_results_short' | t | json }}, addedNamed: {{ 'cart.added_named' | t: title: '[title]' | json }}, openProduct: {{ 'products.open' | t | json }}, seeCart: {{ 'cart.see_cart' | t | json }}, shipLeft: {{ 'cart.bar_left' | t: amount: '[amount]' | json }}, shipFree: {{ 'cart.free_reached' | t | json }} }
+    };
+  </script>
+</body>
+</html>

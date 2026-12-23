@@ -1,0 +1,10 @@
+{%- comment -%} String of Ramadan street flags. Decorative. {%- endcomment -%}
+{%- assign colors = '#a51d2a,#1b3a74,#d79a2b,#146b57' | split: ',' -%}
+{%- assign drops = '6,12,14,12,6' | split: ',' -%}
+<svg class="flags" viewBox="0 0 3200 46" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+  <path d="M0 3{% for i in (0..15) %} q100 19 200 0{% endfor %}" fill="none" stroke="#5b3a1c" stroke-width="1.6"/>
+  {%- for i in (0..79) -%}
+    {%- assign x = i | times: 40 | plus: 5 -%}{%- assign d = i | modulo: 5 -%}{%- assign c = i | modulo: 4 -%}
+    <path d="M{{ x }} {{ drops[d] }}h30l-15 28z" fill="{{ colors[c] }}"/><path d="M{{ x | plus: 15 }} {{ drops[d] }}h15l-15 28z" opacity=".13"/>
+  {%- endfor -%}
+</svg>

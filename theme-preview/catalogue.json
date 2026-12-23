@@ -1,0 +1,496 @@
+{
+ "collections": [
+  {
+   "handle": "lanterns",
+   "title": "فوانيس رمضان"
+  },
+  {
+   "handle": "lighting",
+   "title": "إضاءة رمضان"
+  },
+  {
+   "handle": "home",
+   "title": "ديكور البيت"
+  },
+  {
+   "handle": "table",
+   "title": "سفرة رمضان"
+  },
+  {
+   "handle": "textiles",
+   "title": "خيامية ومفروشات"
+  },
+  {
+   "handle": "bundles",
+   "title": "بوكسات رمضان"
+  }
+ ],
+ "products": [
+  {
+   "handle": "fanous",
+   "collection": "lanterns",
+   "title": "فانوس رمضان كلاسيك",
+   "price": 420,
+   "was": null,
+   "option": "المقاس",
+   "variants": [
+    {
+     "title": "وسط ٣٠ سم",
+     "extra": 0
+    },
+    {
+     "title": "كبير ٤٥ سم",
+     "extra": 160
+    }
+   ],
+   "upsell": [
+    "crescent",
+    "zeena",
+    "cannon"
+   ],
+   "description": "<p>فانوس نحاس بتشطيب معتّق وزجاج ملوّن، بينوّر بشمعة ليد دافية من غير نار ولا دخان. حطّه جنب الباب أو في نص السفرة.</p><table><tr><th>الخامة</th><td>معدن مطلي نحاسي وزجاج ملوّن</td></tr><tr><th>الإضاءة</th><td>شمعة ليد دافية</td></tr><tr><th>التشغيل</th><td>٣ بطاريات صغيرة، مش مرفقة</td></tr><tr><th>الاستخدام</th><td>داخل البيت أو بلكونة مغطية</td></tr></table>",
+   "images": [
+    "p/fanous.webp",
+    "l/table.webp",
+    "l/modern.webp"
+   ]
+  },
+  {
+   "handle": "kids",
+   "collection": "lanterns",
+   "title": "فانوس رمضان للأطفال",
+   "price": 185,
+   "was": null,
+   "option": "اللون",
+   "variants": [
+    {
+     "title": "أحمر وأصفر",
+     "extra": 0
+    },
+    {
+     "title": "أزرق وأصفر",
+     "extra": 0
+    }
+   ],
+   "upsell": [
+    "zeena",
+    "cannon",
+    "string"
+   ],
+   "description": "<p>فانوس خفيف بألوان مفرحة وإيد مريحة لإيد صغيرة. الإضاءة ليد، يعني يلعبوا بيه وإنت مطمّن.</p><table><tr><th>الخامة</th><td>صاج ملوّن وبلاستيك شفاف</td></tr><tr><th>الارتفاع</th><td>٢٢ سم</td></tr><tr><th>التشغيل</th><td>بطارية مرفقة</td></tr><tr><th>مناسب لسن</th><td>٣ سنين وأكبر</td></tr></table>",
+   "images": [
+    "p/kids.webp",
+    "l/kids.webp",
+    "l/family.webp"
+   ]
+  },
+  {
+   "handle": "curtain",
+   "collection": "lighting",
+   "title": "ستارة الهلال والنجوم المضيئة",
+   "price": 349,
+   "was": 420,
+   "option": "لون الإضاءة",
+   "variants": [
+    {
+     "title": "أبيض دافي",
+     "extra": 0
+    },
+    {
+     "title": "ألوان",
+     "extra": 0
+    }
+   ],
+   "upsell": [
+    "string",
+    "crescent",
+    "fanous"
+   ],
+   "description": "<p>أهلّة ونجوم بتنزل على الشباك أو الحيطة وتغيّر جو الأوضة في دقايق. ٨ أوضاع إضاءة، وبتتعلّق بخطاطيف لاصقة من غير تخريم.</p><table><tr><th>العرض</th><td>٢٫٥ متر</td></tr><tr><th>عدد الأوضاع</th><td>٨ أوضاع إضاءة</td></tr><tr><th>التشغيل</th><td>فيشة كهربا ٢٢٠ فولت</td></tr><tr><th>في العلبة</th><td>الستارة والمحوّل وخطاطيف لاصقة</td></tr></table>",
+   "images": [
+    "p/curtain.webp",
+    "l/living.webp",
+    "l/family.webp"
+   ]
+  },
+  {
+   "handle": "crescent",
+   "collection": "lighting",
+   "title": "هلال رمضان المضيء",
+   "price": 295,
+   "was": null,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "fanous",
+    "wood",
+    "walllight"
+   ],
+   "description": "<p>هلال معدن دهبي ملفوف بلمبات دافية على قاعدة خشب طبيعي. شكله هادي وبيليق على أي كونسول أو رف.</p><table><tr><th>الخامة</th><td>معدن دهبي وقاعدة خشب زان</td></tr><tr><th>الارتفاع</th><td>٣٥ سم</td></tr><tr><th>التشغيل</th><td>وصلة يو إس بي</td></tr><tr><th>لون الإضاءة</th><td>أبيض دافي</td></tr></table>",
+   "images": [
+    "p/crescent.webp",
+    "l/modern.webp",
+    "l/luxury.webp"
+   ]
+  },
+  {
+   "handle": "string",
+   "collection": "lighting",
+   "title": "فرع إضاءة رمضان",
+   "price": 165,
+   "was": null,
+   "option": "الطول",
+   "variants": [
+    {
+     "title": "٣ متر",
+     "extra": 0
+    },
+    {
+     "title": "٥ متر",
+     "extra": 70
+    }
+   ],
+   "upsell": [
+    "curtain",
+    "zeena",
+    "walllight"
+   ],
+   "description": "<p>فرع فوانيس دهبي صغيرة للبلكونة أو حوالين المراية أو السلم. اشتري كذا فرع ووصّلهم ببعض.</p><table><tr><th>عدد الفوانيس</th><td>٢٠ فانوس صغير</td></tr><tr><th>التشغيل</th><td>فيشة كهربا ٢٢٠ فولت</td></tr><tr><th>قابل للتوصيل</th><td>لحد ٣ فروع</td></tr><tr><th>الاستخدام</th><td>داخل البيت أو بلكونة مغطية</td></tr></table>",
+   "images": [
+    "p/string.webp",
+    "l/balcony.webp",
+    "l/street.webp"
+   ]
+  },
+  {
+   "handle": "walllight",
+   "collection": "lighting",
+   "title": "إضاءة رمضان للحوائط",
+   "price": 340,
+   "was": null,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "crescent",
+    "khcurtain",
+    "curtain"
+   ],
+   "description": "<p>قرص أرابيسك دهبي بينوّر من وراه ويرمي ضل زخرفة على الحيطة. تركيبه بمسمار واحد.</p><table><tr><th>القطر</th><td>٤٠ سم</td></tr><tr><th>الخامة</th><td>معدن مقصوص بالليزر</td></tr><tr><th>التشغيل</th><td>فيشة كهربا أو يو إس بي</td></tr><tr><th>التركيب</th><td>مسمار واحد مرفق</td></tr></table>",
+   "images": [
+    "p/walllight.webp",
+    "l/wall.webp",
+    "l/luxury.webp"
+   ]
+  },
+  {
+   "handle": "zeena",
+   "collection": "home",
+   "title": "زينة رمضان المعلقة",
+   "price": 95,
+   "was": null,
+   "option": "الطول",
+   "variants": [
+    {
+     "title": "٥ متر",
+     "extra": 0
+    },
+    {
+     "title": "١٠ متر",
+     "extra": 75
+    }
+   ],
+   "upsell": [
+    "string",
+    "kids",
+    "fanous"
+   ],
+   "description": "<p>زينة الشارع اللي اتربّينا عليها، بخامة أمتن تعيش معاك أكتر من سنة. للصالة والسلم والبلكونة.</p><table><tr><th>الخامة</th><td>ورق معدني وقماش</td></tr><tr><th>التعليق</th><td>خيط متين وحلقات جاهزة</td></tr><tr><th>الألوان</th><td>أحمر وأزرق ودهبي وأخضر</td></tr><tr><th>إعادة الاستخدام</th><td>بتتطبّق وتتخزّن للسنة الجاية</td></tr></table>",
+   "images": [
+    "p/zeena.webp",
+    "l/street.webp",
+    "l/family.webp"
+   ]
+  },
+  {
+   "handle": "tv",
+   "collection": "home",
+   "title": "تليفزيون رمضان المضيء",
+   "price": 390,
+   "was": 450,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "wood",
+    "cannon",
+    "crescent"
+   ],
+   "description": "<p>تليفزيون خشب على شكل زمان، وجواه حارة مصرية منوّرة. تحفة صغيرة هتلاقي كل ضيف واقف قدامها.</p><table><tr><th>المقاس</th><td>٢٤ × ١٨ سم</td></tr><tr><th>الخامة</th><td>خشب بلون الجوز</td></tr><tr><th>الإضاءة</th><td>ليد دافي</td></tr><tr><th>التشغيل</th><td>وصلة يو إس بي</td></tr></table>",
+   "images": [
+    "p/tv.webp",
+    "l/living.webp",
+    "l/shelf.webp"
+   ]
+  },
+  {
+   "handle": "wood",
+   "collection": "home",
+   "title": "ديكور رمضان خشبي",
+   "price": 230,
+   "was": null,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "cannon",
+    "crescent",
+    "tv"
+   ],
+   "description": "<p>مسجد وهلال مقصوصين بالليزر على طبقات خشب طبيعي. بيقف لوحده على المكتبة أو الكونسول.</p><table><tr><th>المقاس</th><td>٣٠ × ٢٨ سم</td></tr><tr><th>الخامة</th><td>خشب زان وجوز</td></tr><tr><th>التركيب</th><td>قطعتين بيركبوا في بعض</td></tr><tr><th>التنضيف</th><td>فوطة ناشفة</td></tr></table>",
+   "images": [
+    "p/wood.webp",
+    "l/shelf.webp",
+    "l/modern.webp"
+   ]
+  },
+  {
+   "handle": "cannon",
+   "collection": "home",
+   "title": "مجسم مدفع رمضان",
+   "price": 265,
+   "was": null,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "wood",
+    "tv",
+    "dates"
+   ],
+   "description": "<p>مدفع الإفطار بتفاصيله: ماسورة سودا بحلقات نحاس وعجل خشب بيلف. مكانه الطبيعي جنب طبق البلح.</p><table><tr><th>الطول</th><td>٢٨ سم</td></tr><tr><th>الخامة</th><td>معدن وخشب محفور</td></tr><tr><th>العجل</th><td>بيلف</td></tr><tr><th>الاستخدام</th><td>ديكور فقط</td></tr></table>",
+   "images": [
+    "p/cannon.webp",
+    "l/shelf.webp",
+    "l/table.webp"
+   ]
+  },
+  {
+   "handle": "runner",
+   "collection": "table",
+   "title": "رانر سفرة رمضان",
+   "price": 240,
+   "was": null,
+   "option": "المقاس",
+   "variants": [
+    {
+     "title": "١٥٠ سم",
+     "extra": 0
+    },
+    {
+     "title": "٢٠٠ سم",
+     "extra": 60
+    }
+   ],
+   "upsell": [
+    "dates",
+    "nuts",
+    "cloth"
+   ],
+   "description": "<p>رانر بنقوش خيامية وشراشيب دهبي يخلّي سفرة كل يوم شكلها سفرة عزومة. سهل في الغسيل.</p><table><tr><th>العرض</th><td>٣٥ سم</td></tr><tr><th>الخامة</th><td>قطن مخلوط</td></tr><tr><th>الغسيل</th><td>غسالة ٣٠ درجة</td></tr><tr><th>التشطيب</th><td>شراشيب من الناحيتين</td></tr></table>",
+   "images": [
+    "p/runner.webp",
+    "l/table.webp"
+   ]
+  },
+  {
+   "handle": "cloth",
+   "collection": "table",
+   "title": "مفرش سفرة رمضان",
+   "price": 380,
+   "was": null,
+   "option": "المقاس",
+   "variants": [
+    {
+     "title": "٦ أفراد",
+     "extra": 0
+    },
+    {
+     "title": "٨ أفراد",
+     "extra": 90
+    }
+   ],
+   "upsell": [
+    "runner",
+    "dates",
+    "nuts"
+   ],
+   "description": "<p>مفرش قطن بلون كريمي وبوردر مطرّز أهلّة ونجوم وفوانيس. هادي في النهار وفخم على الفطار.</p><table><tr><th>الخامة</th><td>قطن</td></tr><tr><th>التطريز</th><td>بوردر على الأطراف الأربعة</td></tr><tr><th>الغسيل</th><td>غسالة ٣٠ درجة</td></tr><tr><th>الكي</th><td>حرارة متوسطة</td></tr></table>",
+   "images": [
+    "p/cloth.webp",
+    "l/table.webp",
+    "l/family.webp"
+   ]
+  },
+  {
+   "handle": "dates",
+   "collection": "table",
+   "title": "صينية تقديم التمر",
+   "price": 275,
+   "was": null,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "nuts",
+    "runner",
+    "cannon"
+   ],
+   "description": "<p>صينية نحاسية مطروقة على قاعدة، بتشيل نص كيلو بلح وتتقدّم أول ما المدفع يضرب.</p><table><tr><th>القطر</th><td>٢٨ سم</td></tr><tr><th>الخامة</th><td>معدن مطروق آمن للأكل</td></tr><tr><th>التنضيف</th><td>غسيل يدوي</td></tr><tr><th>البلح</th><td>للعرض في الصورة فقط</td></tr></table>",
+   "images": [
+    "p/dates.webp",
+    "l/table.webp",
+    "l/luxury.webp"
+   ]
+  },
+  {
+   "handle": "nuts",
+   "collection": "table",
+   "title": "طبق تقديم المكسرات",
+   "price": 210,
+   "was": null,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "dates",
+    "runner",
+    "cloth"
+   ],
+   "description": "<p>طبق سيراميك أخضر بأربع تقسيمات وحرف دهبي، للمكسرات والياميش والقمر الدين.</p><table><tr><th>القطر</th><td>٢٦ سم</td></tr><tr><th>الخامة</th><td>سيراميك مزجّج</td></tr><tr><th>التقسيمات</th><td>٤</td></tr><tr><th>التنضيف</th><td>غسيل يدوي</td></tr></table>",
+   "images": [
+    "p/nuts.webp",
+    "l/table.webp"
+   ]
+  },
+  {
+   "handle": "cushions",
+   "collection": "textiles",
+   "title": "خداديات خيامية",
+   "price": 320,
+   "was": null,
+   "option": "الطقم",
+   "variants": [
+    {
+     "title": "قطعتين",
+     "extra": 0
+    },
+    {
+     "title": "٤ قطع",
+     "extra": 280
+    }
+   ],
+   "upsell": [
+    "khcurtain",
+    "runner",
+    "tv"
+   ],
+   "description": "<p>خداديات بنقوش الخيامية المصري، ملمسها متين والكيس بسوستة يتغسل. بتغيّر الكنبة من غير ما تغيّر الكنبة.</p><table><tr><th>المقاس</th><td>٤٥ × ٤٥ سم</td></tr><tr><th>الحشو</th><td>فايبر مرفق</td></tr><tr><th>الغسيل</th><td>الكيس بيتشال ويتغسل</td></tr><tr><th>النقشة</th><td>خيامية هندسي</td></tr></table>",
+   "images": [
+    "p/cushions.webp",
+    "l/living.webp",
+    "l/majlis.webp"
+   ]
+  },
+  {
+   "handle": "khcurtain",
+   "collection": "textiles",
+   "title": "ستارة خيامية",
+   "price": 520,
+   "was": null,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "cushions",
+    "runner",
+    "walllight"
+   ],
+   "description": "<p>ستارة بنجمة خيامية كبيرة، تعلّقها على باب أو ركن أو ورا القعدة وتبقى عندك خيمة رمضان في الصالة.</p><table><tr><th>المقاس</th><td>١٤٠ × ٢٢٠ سم</td></tr><tr><th>الخامة</th><td>قطن تقيل</td></tr><tr><th>التعليق</th><td>جيب للماسورة</td></tr><tr><th>الماسورة</th><td>مش مرفقة</td></tr></table>",
+   "images": [
+    "p/khcurtain.webp",
+    "l/majlis.webp",
+    "l/street.webp"
+   ]
+  },
+  {
+   "handle": "boxeco",
+   "collection": "bundles",
+   "title": "بوكس زينة رمضان الاقتصادي",
+   "price": 389,
+   "was": 445,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "crescent",
+    "runner"
+   ],
+   "description": "<p>أول زينة للبيت بميزانية مريحة: فانوس للأولاد وفرع إضاءة وزينة معلقة.</p><ul><li>فانوس رمضان للأطفال</li><li>فرع إضاءة رمضان</li><li>زينة رمضان المعلقة</li></ul><table><tr><th>مناسب لـ</th><td>أوضة أو بلكونة</td></tr><tr><th>التغليف</th><td>بوكس كرتون هدايا</td></tr></table>",
+   "images": [
+    "p/boxeco.webp",
+    "l/balcony.webp",
+    "l/kids.webp"
+   ]
+  },
+  {
+   "handle": "boxfamily",
+   "collection": "bundles",
+   "title": "بوكس زينة رمضان العائلي",
+   "price": 949,
+   "was": 1104,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "cushions",
+    "dates"
+   ],
+   "description": "<p>الصالة والسفرة في طلب واحد: ستارة منوّرة وفانوس وزينة ورانر، ألوانهم ماشية مع بعض.</p><ul><li>ستارة الهلال والنجوم المضيئة</li><li>فانوس رمضان كلاسيك</li><li>زينة رمضان المعلقة</li><li>رانر سفرة رمضان</li></ul><table><tr><th>مناسب لـ</th><td>صالة وسفرة</td></tr><tr><th>التغليف</th><td>بوكس كرتون هدايا</td></tr></table>",
+   "images": [
+    "p/boxfamily.webp",
+    "l/family.webp",
+    "l/living.webp"
+   ]
+  },
+  {
+   "handle": "boxpremium",
+   "collection": "bundles",
+   "title": "بوكس رمضان المميز",
+   "price": 1450,
+   "was": 1645,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "cushions",
+    "runner"
+   ],
+   "description": "<p>هدية تملا العين: خمس قطع ديكور مختارة، كل واحدة ليها مكانها في البيت.</p><ul><li>فانوس رمضان كلاسيك</li><li>مجسم مدفع رمضان</li><li>تليفزيون رمضان المضيء</li><li>هلال رمضان المضيء</li><li>صينية تقديم التمر</li></ul><table><tr><th>مناسب لـ</th><td>هدية أو بيت جديد</td></tr><tr><th>التغليف</th><td>بوكس هدايا بشريطة</td></tr></table>",
+   "images": [
+    "p/boxpremium.webp",
+    "l/luxury.webp",
+    "l/shelf.webp"
+   ]
+  },
+  {
+   "handle": "boxfull",
+   "collection": "bundles",
+   "title": "طقم زينة رمضان المتكامل",
+   "price": 1890,
+   "was": 2114,
+   "option": null,
+   "variants": null,
+   "upsell": [
+    "tv",
+    "dates"
+   ],
+   "description": "<p>البيت كله في صندوق واحد: ٨ قطع للصالة والسفرة والبلكونة، من غير ما تحتار إيه يليق مع إيه.</p><ul><li>ستارة الهلال والنجوم المضيئة</li><li>فانوس رمضان كلاسيك</li><li>هلال رمضان المضيء</li><li>زينة رمضان المعلقة</li><li>خداديات خيامية</li><li>رانر سفرة رمضان</li><li>فرع إضاءة رمضان</li><li>ديكور رمضان خشبي</li></ul><table><tr><th>مناسب لـ</th><td>البيت كله</td></tr><tr><th>عدد القطع</th><td>٨ قطع</td></tr></table>",
+   "images": [
+    "p/boxfull.webp",
+    "l/living.webp",
+    "l/modern.webp"
+   ]
+  }
+ ]
+}

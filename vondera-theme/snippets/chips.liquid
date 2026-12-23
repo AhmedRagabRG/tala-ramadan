@@ -1,0 +1,6 @@
+{%- comment -%} Category chips from a menu. Params: menu (a linklist). {%- endcomment -%}
+{%- if menu.links.size > 0 -%}
+  <nav class="chips" aria-label="{{ 'header.main_menu' | t }}"><ul>
+    {%- for link in menu.links -%}<li><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>{%- endfor -%}
+  </ul></nav>
+{%- endif -%}

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Add to cart straight from a card. Params: product.
+  One variant: a button. Several: a choice, then the button. After adding, theme JS swaps in a quantity stepper.
+{%- endcomment -%}
+{%- assign qa_variant = product.selected_or_first_available_variant -%}
+<form action="{{ routes.cart_add_url }}" method="post" class="qa" data-quick-add data-product-id="{{ product.id }}" data-url="{{ product.url }}" data-title="{{ product.title | escape }}">
+  {%- if product.has_only_default_variant or product.variants.size <= 1 -%}
+    <input type="hidden" name="id" value="{{ qa_variant.id }}">
+  {%- else -%}
+    <label><span class="visually-hidden">{{ 'products.choose_for' | t: title: product.title }}</span>
+      <select name="id" class="qa__pick">
+        {%- for v in product.variants -%}
+          {%- capture v_price -%}{%- render 'money', amount: v.price -%}{%- endcapture -%}
+          <option value="{{ v.id }}" data-cents="{{ v.price }}" data-price="{{ v_price | strip | escape }}"{% if v.id == qa_variant.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}</option>
+        {%- endfor -%}
+      </select>
+    </label>
+  {%- endif -%}
+  <input type="hidden" name="quantity" value="1">
+  <button type="submit" name="add" class="ab"{% unless product.available %} disabled{% endunless %} aria-label="{{ 'products.add_named' | t: title: product.title }}">
+    {%- if product.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+  </button>
+  <span class="step" data-stepper hidden>
+    <button type="button" data-step="1" aria-label="{{ 'products.increase' | t }}">{% render 'icon', name: 'plus' %}</button>
+    <b aria-live="polite"></b>
+    <button type="button" data-step="-1" aria-label="{{ 'products.decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
+  </span>
+</form>

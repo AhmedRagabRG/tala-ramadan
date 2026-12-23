@@ -1,0 +1,3 @@
+{%- comment -%} A plain number, in Arabic digits when prices use them. Params: value. {%- endcomment -%}
+{%- assign tw_lang = localization.language.iso_code | default: 'en' | slice: 0, 2 -%}
+{%- if settings.price_style == 'arabic' and tw_lang == 'ar' -%}{{ value | append: '' | replace: '0', '٠' | replace: '1', '١' | replace: '2', '٢' | replace: '3', '٣' | replace: '4', '٤' | replace: '5', '٥' | replace: '6', '٦' | replace: '7', '٧' | replace: '8', '٨' | replace: '9', '٩' }}{%- else -%}{{ value }}{%- endif -%}

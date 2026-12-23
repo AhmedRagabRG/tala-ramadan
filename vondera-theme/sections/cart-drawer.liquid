@@ -1,0 +1,12 @@
+<div id="CartDrawer" class="drawer drawer--end" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}">
+  <button type="button" class="drawer__overlay" data-close tabindex="-1" aria-label="{{ 'general.close' | t }}"></button>
+  <div class="drawer__panel tws dw">
+    <button type="button" class="cl" data-close aria-label="{{ 'general.close' | t }}">{%- render 'icon', name: 'close' -%}</button>
+    <div data-cart-drawer-content data-item-count="{{ cart.item_count }}">{%- render 'receipt' -%}</div>
+    <section class="mo" data-suggest="2" hidden><h3>{{ 'cart.complete' | t }}</h3><div data-suggest-list></div></section>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Cart drawer", "settings": [] }
+{% endschema %}

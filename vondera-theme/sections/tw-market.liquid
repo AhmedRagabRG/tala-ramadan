@@ -1,0 +1,95 @@
+{%- comment -%}
+  Shop doors and the product stall. Each door switches the stall to its collection without leaving the page.
+  Without JavaScript a door is a normal link to the collection.
+{%- endcomment -%}
+{%- assign everything = section.settings.collection -%}
+{%- if everything == blank -%}{%- assign everything = collections.all -%}{%- endif -%}
+{%- assign limit = section.settings.products_to_show -%}
+<div class="tws" data-market>
+  {%- if section.blocks.size > 0 -%}
+    <section class="doors">
+      {%- if section.settings.doors_heading != blank -%}<h2>{{ section.settings.doors_heading | escape }}</h2>{%- endif -%}
+      <div class="rail">
+        {%- for block in section.blocks -%}
+          {%- assign door = block.settings.collection -%}
+          <a class="door" href="{{ door.url | default: routes.all_products_collection_url }}"{% if door != blank and door.products.size > 0 %} data-door="{{ block.id }}"{% endif %} data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+            <span class="dr">
+              {%- assign door_image = block.settings.image | default: door.image -%}
+              {%- if door_image != blank -%}{%- render 'image', image: door_image, alt: '', sizes: '170px', widths: '180,360', class: 'cut' -%}
+              {%- else -%}{%- assign art = 'door-' | append: block.settings.art | append: '.webp' -%}<img class="cut" src="{{ art | asset_url }}" alt="" width="420" height="420" loading="lazy" decoding="async">{%- endif -%}
+            </span>
+            <b>{{ block.settings.label | default: door.title | escape }}</b>
+          </a>
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  <section class="stall" id="market" tabindex="-1">
+    <div class="awn" aria-hidden="true"></div>
+    <div data-panel="all">
+      <div class="sh1"><h2>{{ section.settings.heading | escape }}</h2></div>
+      <div class="g">
+        {%- if everything.products.size > 0 -%}
+          {%- for product in everything.products limit: limit -%}
+            {%- assign load = 'lazy' -%}
+            {%- render 'product-card', product: product, sizes: '(min-width: 1000px) 290px, (min-width: 700px) 32vw, 48vw', loading: load -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign samples = 'lanterns,lighting,table,textiles' | split: ',' -%}
+          {%- for sample in samples -%}
+            {%- assign art = 'door-' | append: sample | append: '.webp' -%}
+            <article class="k"><div class="im"><span class="win"><img class="cut" src="{{ art | asset_url }}" alt="" width="420" height="420" loading="lazy"></span></div><h3>{{ 'products.sample' | t }}</h3></article>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      {%- if everything.products_count > limit -%}<p class="more"><a class="cta" href="{{ everything.url | default: routes.all_products_collection_url }}">{{ 'collections.browse_all' | t }}</a></p>{%- endif -%}
+    </div>
+    {%- for block in section.blocks -%}
+      {%- assign door = block.settings.collection -%}
+      {%- if door != blank and door.products.size > 0 -%}
+        <div data-panel="{{ block.id }}" hidden>
+          <div class="sh1"><h2>{{ block.settings.title | default: door.title | escape }}</h2><button type="button" data-door="all">{{ 'collections.show_all' | t }}</button></div>
+          <div class="g">
+            {%- for product in door.products limit: limit -%}
+              {%- render 'product-card', product: product, sizes: '(min-width: 1000px) 290px, (min-width: 700px) 32vw, 48vw' -%}
+            {%- endfor -%}
+          </div>
+          {%- if door.products_count > limit -%}<p class="more"><a class="cta" href="{{ door.url }}">{{ 'collections.browse_all' | t }}</a></p>{%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Shop doors and products",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "doors_heading", "label": "Doors heading", "default": "ادخل الدكان اللي يعجبك" },
+    { "type": "text", "id": "heading", "label": "Products heading", "default": "كل الزينة في مكان واحد" },
+    { "type": "collection", "id": "collection", "label": "Products shown first", "info": "Empty shows all products." },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 4, "max": 48, "step": 4, "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "door", "name": "Shop door",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Name on the door", "info": "Short. Empty uses the collection's name." },
+        { "type": "text", "id": "title", "label": "Heading when opened", "info": "Empty uses the collection's name." },
+        { "type": "image_picker", "id": "image", "label": "Picture", "info": "A product on a transparent background looks best. Empty uses the collection's image, then the drawing below." },
+        {
+          "type": "select", "id": "art", "label": "Drawing when there is no picture", "default": "lanterns",
+          "options": [
+            { "value": "lanterns", "label": "Lantern" }, { "value": "lighting", "label": "Lights" }, { "value": "home", "label": "Home decor" },
+            { "value": "table", "label": "Dates tray" }, { "value": "textiles", "label": "Khayameya cushions" }, { "value": "boxes", "label": "Gift box" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shop doors and products", "blocks": [{ "type": "door" }, { "type": "door" }, { "type": "door" }] }]
+}
+{% endschema %}

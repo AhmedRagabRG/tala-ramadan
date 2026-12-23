@@ -1,0 +1,296 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Talabawy",
+    "theme_version": "1.0.0",
+    "theme_author": "Talabawy",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Name in the logo",
+        "default": "طلباوي",
+        "info": "Used when there is no logo image."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_garland",
+        "label": "Hang street flags under the header",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Prices",
+    "settings": [
+      {
+        "type": "select",
+        "id": "price_style",
+        "label": "How prices are written in Arabic",
+        "default": "arabic",
+        "options": [
+          {
+            "value": "arabic",
+            "label": "٤٢٠ جنيه"
+          },
+          {
+            "value": "standard",
+            "label": "420.00 EGP"
+          }
+        ],
+        "info": "Choose 420.00 EGP if you sell in more than one currency: Vondera's currency picker only converts prices written that way."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#fbf1dc"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#2a1a12"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Secondary text",
+        "default": "#6b4a33"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Tinted background",
+        "default": "#fff8e8"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders",
+        "default": "#cfb487"
+      },
+      {
+        "type": "color",
+        "id": "color_button",
+        "label": "Buttons",
+        "default": "#a51d2a"
+      },
+      {
+        "type": "color",
+        "id": "color_button_text",
+        "label": "Button text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_navy",
+        "label": "Navy (header, footer, story)",
+        "default": "#15284f"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Gold (trim and accents)",
+        "default": "#e0a336"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale price and badge",
+        "default": "#a51d2a"
+      },
+      {
+        "type": "color",
+        "id": "color_announcement",
+        "label": "Announcement bar",
+        "default": "#a51d2a"
+      },
+      {
+        "type": "color",
+        "id": "color_announcement_text",
+        "label": "Announcement text",
+        "default": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The theme carries its own Cairo in every weight. Other fonts come from Vondera's font library; pick one with Arabic letters."
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Headings",
+        "default": "cairo_n9"
+      },
+      {
+        "type": "select",
+        "id": "heading_weight",
+        "label": "Heading weight",
+        "default": "900",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "500",
+            "label": "Medium"
+          },
+          {
+            "value": "600",
+            "label": "Semibold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          },
+          {
+            "value": "800",
+            "label": "Extra bold"
+          },
+          {
+            "value": "900",
+            "label": "Black"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading size",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body",
+        "default": "cairo_n6"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1000,
+        "max": 1600,
+        "step": 40,
+        "unit": "px",
+        "default": 1280
+      },
+      {
+        "type": "range",
+        "id": "radius",
+        "label": "Corner radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "label": "Button corner radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "When a product is added",
+        "default": "drawer",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Open the cart drawer"
+          },
+          {
+            "value": "page",
+            "label": "Go to the cart page"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "Show an order note box",
+        "default": false,
+        "info": "Shoppers can leave a note; it's filled in on the checkout page."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cod_note",
+        "label": "Show \"pay cash on delivery\" under the checkout button",
+        "default": true,
+        "info": "Turn off if cash on delivery is off in your store."
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_x",
+        "label": "X"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_whatsapp",
+        "label": "WhatsApp",
+        "info": "For example https://wa.me/201000000000"
+      }
+    ]
+  }
+]

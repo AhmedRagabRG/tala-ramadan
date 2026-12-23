@@ -1,0 +1,44 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "a1": {
+          "type": "announcement",
+          "settings": {
+            "text": "الشحن علينا من أول {goal}، والدفع لما الطلب يوصل",
+            "link": ""
+          }
+        },
+        "a2": {
+          "type": "announcement",
+          "settings": {
+            "text": "الدفع كاش لما الطلب يوصل لحد باب بيتك",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_position": "center",
+        "menu": "main-menu",
+        "sticky": true,
+        "show_account": true,
+        "logo_height": 48
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

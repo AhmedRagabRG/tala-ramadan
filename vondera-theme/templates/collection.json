@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 24,
+        "menu": "main-menu",
+        "show_sort": true,
+        "show_description": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

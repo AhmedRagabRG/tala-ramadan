@@ -1,0 +1,203 @@
+{
+  "general": {
+    "close": "إغلاق",
+    "not_found_title": "الصفحة غير موجودة",
+    "not_found_text": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+    "password": {
+      "label": "كلمة مرور المتجر",
+      "submit": "دخول"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "انتقل إلى المحتوى"
+  },
+  "header": {
+    "menu": "عايز تروح فين؟",
+    "main_menu": "القائمة الرئيسية",
+    "search": "بحث",
+    "account": "الحساب",
+    "cart": "السلة",
+    "view_all": "كل {{ title }}",
+    "language": "اللغة"
+  },
+  "search": {
+    "title": "بحث",
+    "label": "دوّر في المحل",
+    "placeholder": "بتدوّر على إيه؟ فانوس، زينة…",
+    "submit": "دوّر",
+    "results_for": {
+      "one": "نتيجة واحدة لـ «{{ terms }}»",
+      "other": "{{ count }} نتيجة لـ «{{ terms }}»"
+    },
+    "no_results": "لا توجد نتائج لـ «{{ terms }}». جرّب كلمة أخرى.",
+    "no_results_short": "لا توجد منتجات"
+  },
+  "products": {
+    "add_to_cart": "حطّها في السلة",
+    "sold_out": "خلصت",
+    "unavailable": "غير متاح",
+    "sale": "تخفيض",
+    "in_stock": "متوفر",
+    "from_price": "من {{ price }}",
+    "regular_price": "السعر قبل الخصم",
+    "quantity": "الكمية",
+    "increase": "زوّد واحدة",
+    "decrease": "قلّل واحدة",
+    "gallery": "صور المنتج",
+    "show_image": "عرض الصورة {{ number }}",
+    "you_may_also_like": "هيعجبك كمان",
+    "wishlist_add": "أضف إلى المفضلة",
+    "wishlist_remove": "إزالة من المفضلة",
+    "add_named": "حط {{ title }} في السلة",
+    "choose_for": "اختار النوع: {{ title }}",
+    "instead_of": "بدل",
+    "you_save": "وفّر",
+    "comma": "،",
+    "take_all": "خدهم كلهم بـ",
+    "sample": "منتج من منتجاتك",
+    "home": "الشارع",
+    "breadcrumb": "إنت فين",
+    "open": "افتح المنتج"
+  },
+  "collections": {
+    "count": {
+      "zero": "لا توجد منتجات",
+      "one": "منتج واحد",
+      "other": "{{ count }} منتج"
+    },
+    "sort_by": "ترتيب حسب",
+    "apply": "تطبيق",
+    "from": "من",
+    "to": "إلى",
+    "empty": "لسه مفيش منتجات هنا.",
+    "browse_all": "شوف كل الزينة",
+    "all_title": "كل الدكاكين",
+    "none": "لا توجد أقسام بعد.",
+    "show_all": "اعرض كل الزينة"
+  },
+  "cart": {
+    "title": "سلتك",
+    "empty": "لفّ في الشارع وحط اللي يعجبك.",
+    "continue": "ارجع كمّل لفّ",
+    "subtotal": "المجموع الفرعي",
+    "taxes_note": "يتم احتساب التوصيل والخصومات عند الدفع.",
+    "checkout": "كمّل الطلب",
+    "view_cart": "افتح صفحة السلة",
+    "update": "تحديث السلة",
+    "remove": "شيلها",
+    "quantity": "الكمية",
+    "quantity_for": "الكمية لـ {{ title }}",
+    "increase": "زيادة كمية {{ title }}",
+    "decrease": "تقليل كمية {{ title }}",
+    "added": "تمت الإضافة إلى سلتك",
+    "error": "معرفناش نضيف المنتج. جرّب تاني.",
+    "note": "عايز تقولنا حاجة؟",
+    "view_file": "عرض الملف",
+    "receipt": "فاتورة زينة رمضان",
+    "receipt_empty": "الفاتورة لسه فاضية",
+    "before": "قبل الخصم",
+    "discount": "الخصم",
+    "shipping": "الشحن",
+    "shipping_free": "علينا",
+    "shipping_later": "بيتحسب في الخطوة الجاية",
+    "total": "الحساب كله",
+    "free_progress": "التقدّم للشحن المجاني",
+    "free_left_before": "فاضلك",
+    "free_left_after": "والشحن يبقى علينا",
+    "free_reached": "مبروك، الشحن علينا",
+    "bar_left": "فاضل {{ amount }} والشحن علينا",
+    "cod": "تقدر تدفع كاش لما الطلب يوصل",
+    "start": "يلا بينا",
+    "complete": "كمّل الزينة",
+    "in_cart": "في السلة",
+    "see_cart": "شوف السلة",
+    "added_named": "اتضاف: {{ title }}",
+    "remove_named": "شيل {{ title }}"
+  },
+  "pagination": {
+    "label": "التنقل بين الصفحات",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "page": "صفحة {{ number }}"
+  },
+  "sections": {
+    "view_all": "عرض الكل",
+    "announcement": {
+      "label": "إعلان"
+    },
+    "video": {
+      "play": "تشغيل الفيديو {{ title }}"
+    }
+  },
+  "blogs": {
+    "empty": "لا توجد مقالات بعد.",
+    "back": "العودة إلى المدونة"
+  },
+  "newsletter": {
+    "email": "البريد الإلكتروني",
+    "subscribe": "اشترك",
+    "success": "شكرًا لاشتراكك!"
+  },
+  "contact": {
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "message": "الرسالة",
+    "send": "أرسل الرسالة",
+    "success": "شكرًا لتواصلك معنا، سنرد عليك قريبًا."
+  },
+  "customer": {
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "login": {
+      "title": "تسجيل الدخول",
+      "forgot": "نسيت كلمة المرور؟",
+      "submit": "تسجيل الدخول",
+      "new": "جديد هنا؟",
+      "create": "أنشئ حسابًا"
+    },
+    "recover": {
+      "title": "إعادة تعيين كلمة المرور",
+      "hint": "سنرسل لك رابطًا لاختيار كلمة مرور جديدة.",
+      "submit": "أرسل الرابط",
+      "cancel": "العودة لتسجيل الدخول",
+      "success": "إذا كان لهذا البريد حساب، فرابط إعادة التعيين في الطريق إليك."
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "phone": "رقم الهاتف",
+      "phone_hint": "نجد طلباتك بهذا الرقم.",
+      "password_hint": "6 أحرف على الأقل.",
+      "marketing": "راسلني بالجديد والعروض",
+      "submit": "إنشاء الحساب",
+      "have": "لديك حساب بالفعل؟"
+    },
+    "reset": {
+      "title": "اختر كلمة مرور جديدة",
+      "password": "كلمة المرور الجديدة",
+      "confirm": "تأكيد كلمة المرور",
+      "submit": "حفظ كلمة المرور"
+    },
+    "account": {
+      "title": "حسابي",
+      "greeting": "مرحبًا {{ name }}",
+      "logout": "تسجيل الخروج",
+      "orders": "سجل الطلبات",
+      "none": "لم تطلب أي شيء بعد.",
+      "shop": "ابدأ التسوق",
+      "more_items": "و{{ count }} أخرى",
+      "track": "تتبّع طلبًا",
+      "details": "بيانات الحساب",
+      "address": "العنوان",
+      "no_address": "لا يوجد عنوان محفوظ بعد.",
+      "wishlist": "المفضلة",
+      "edit_address": "تعديل العنوان",
+      "add_address": "أضف عنوانًا",
+      "address1": "العنوان",
+      "city": "المدينة",
+      "save_address": "حفظ العنوان"
+    }
+  }
+}

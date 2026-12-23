@@ -1,0 +1,66 @@
+{%- comment -%} The cart as a paper receipt, shared by the drawer and the cart page. Params: full (true on the cart page). {%- endcomment -%}
+{%- assign goal = shop.vondera.cart.free_shipping_goal -%}
+{%- if goal -%}{%- assign goal = goal | times: 100 -%}{%- endif -%}
+<div class="rc">
+  <header>{%- render 'wordmark' -%}<span>{% if cart.item_count > 0 %}{{ 'cart.receipt' | t }}{% else %}{{ 'cart.receipt_empty' | t }}{% endif %}</span></header>
+  {%- if cart.item_count > 0 -%}
+    <ul role="list">
+      {%- for item in cart.items -%}
+        {%- assign less = item.quantity | minus: 1 -%}{%- assign more = item.quantity | plus: 1 -%}
+        <li>
+          <div class="r1">
+            <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if item.image != blank -%}{%- render 'image', image: item.image, alt: '', sizes: '60px', widths: '120,180', class: 'cut' -%}{%- endif -%}</a>
+            <div>
+              <h3><a href="{{ item.url }}">{{ item.product_title | escape }}</a></h3>
+              {%- unless item.product_has_only_default_variant or item.variant_title == blank or item.variant_title == 'Default' or item.variant_title == 'Default Title' -%}<small>{{ item.variant_title | escape }}</small>{%- endunless -%}
+              {%- render 'line-properties', item: item -%}
+            </div>
+            {%- render 'money', amount: item.final_line_price -%}
+          </div>
+          <div class="r2">
+            <span class="step">
+              <button type="button" data-line-change data-key="{{ item.key }}" data-quantity="{{ more }}" aria-label="{{ 'cart.increase' | t: title: item.product_title }}">{% render 'icon', name: 'plus' %}</button>
+              <b>{%- render 'digits', value: item.quantity -%}</b>
+              <button type="button" data-line-change data-key="{{ item.key }}" data-quantity="{{ less }}" aria-label="{{ 'cart.decrease' | t: title: item.product_title }}">{% render 'icon', name: 'minus' %}</button>
+            </span>
+            <a class="rm" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0" data-line-change data-key="{{ item.key }}" data-quantity="0" aria-label="{{ 'cart.remove_named' | t: title: item.product_title }}">{{ 'cart.remove' | t }}</a>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <dl>
+      {%- if cart.total_discount > 0 -%}
+        <div><dt>{{ 'cart.before' | t }}</dt><dd>{%- render 'money', amount: cart.original_total_price -%}</dd></div>
+        <div><dt>{{ 'cart.discount' | t }}</dt><dd>− {% render 'money', amount: cart.total_discount %}</dd></div>
+      {%- endif -%}
+      <div><dt>{{ 'cart.shipping' | t }}</dt><dd>{% if goal and cart.total_price >= goal %}{{ 'cart.shipping_free' | t }}{% else %}{{ 'cart.shipping_later' | t }}{% endif %}</dd></div>
+      <div class="tt"><dt>{{ 'cart.total' | t }}</dt><dd>{%- render 'money', amount: cart.total_price -%}</dd></div>
+    </dl>
+    {%- if goal and goal > 0 -%}
+      {%- assign left = goal | minus: cart.total_price -%}
+      {%- assign pct = cart.total_price | times: 100 | divided_by: goal | at_most: 100 -%}
+      <div class="sh">
+        <div class="prog" role="progressbar" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ 'cart.free_progress' | t }}"><span style="width:{{ pct }}%"></span></div>
+        <p>{% if left > 0 %}{{ 'cart.free_left_before' | t }} <strong>{% render 'money', amount: left %}</strong> {{ 'cart.free_left_after' | t }}{% else %}<strong>{{ 'cart.free_reached' | t }}</strong>{% endif %}</p>
+      </div>
+    {%- endif -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      {%- if settings.show_cart_note -%}
+        <details class="note"{% if cart.note != blank %} open{% endif %}>
+          <summary>{{ 'cart.note' | t }}{% render 'icon', name: 'chevron' %}</summary>
+          <textarea class="input" name="note" rows="2" maxlength="1000" data-cart-note aria-label="{{ 'cart.note' | t }}">{{ cart.note | escape }}</textarea>
+        </details>
+      {%- endif -%}
+      <button type="submit" name="checkout" class="cta">{{ 'cart.checkout' | t }}</button>
+    </form>
+    {%- if full -%}
+      <a class="lk2" href="{{ routes.root_url }}">{{ 'cart.continue' | t }}</a>
+    {%- else -%}
+      <a class="lk2" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
+    {%- endif -%}
+    {%- if settings.show_cod_note -%}<p class="cd">{%- render 'icon', name: 'cash' -%} {{ 'cart.cod' | t }}</p>{%- endif -%}
+  {%- else -%}
+    <p class="rc__empty">{{ 'cart.empty' | t }}</p>
+    <a class="cta" href="{{ routes.all_products_collection_url }}">{{ 'cart.start' | t }}</a>
+  {%- endif -%}
+</div>
