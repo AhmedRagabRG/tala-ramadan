@@ -37,7 +37,7 @@ async function layout(b) {
 }
 
 async function journey(b) {
-  for (const w of [390, 1440]) {
+  await Promise.all([390, 1440].map(async (w) => {
     const c = await b.newContext({ viewport: { width: w, height: 850 } }), g = await c.newPage(), er = []; g.on('pageerror', (e) => er.push(e.message));
     const cart = async () => (await c.request.get(U + '/cart.js')).json(), ok = (m) => { n++; console.log(`ok ${w} ${m}`); };
     const card = (h) => g.locator(`#market [data-panel]:not([hidden]) [data-product-id="Product_${h}"][data-quick-add]`);
@@ -64,11 +64,14 @@ async function journey(b) {
     if (lines > 2) { const had = await cart(); await plus(); await g.waitForFunction((n) => document.querySelectorAll('.cp .rc li').length === n && !document.querySelector('.cp .is-loading'), lines - 2); await g.waitForTimeout(300); assert.equal((await cart()).items[0].quantity, had.items[0].quantity + 1); assert.equal(await g.locator('.cp .rc li').count(), lines - 2); ok('cart page: two taps at once both count'); }
     await g.locator('.cp .rc .cta').click(); await g.waitForSelector('#vondera-checkout'); ok('goes to checkout');
     await g.goto(U + '/products/kids'); await g.locator('.shopify-payment-button__button').click(); await g.waitForSelector('#vondera-checkout'); ok('buy now goes to checkout');
+    await g.goto(U + '/collections/all', { waitUntil: 'networkidle' }); assert.equal(await g.locator('.toolbar select').count(), 0); assert.equal(await g.locator('.chips').isVisible(), w < 1240); assert.equal(await g.locator('.header__end a[href*=profile]').count(), 0);
+    const side = await g.evaluate(() => { const x = (q) => document.querySelector(q).getBoundingClientRect(); return x('.sort').right - x('.toolbar').right; }); assert(Math.abs(side) < 2, 'sort is at the start'); await g.locator('.sort summary').click(); const box = await g.locator('.sort .filters__panel').boundingBox(); assert(box.x >= 0 && box.x + box.width <= w);
+    await g.keyboard.press('Escape'); assert.equal(await g.locator('.sort[open]').count(), 0); await g.locator('.sort summary').click(); await g.locator('.toolbar details:not(.sort) summary').first().click(); assert.equal(await g.locator('.toolbar details[open]').count(), 1); await g.locator('.sort summary').click(); await g.locator('.sort button').nth(1).click(); await g.waitForURL(/sort_by=/); assert.equal(await g.locator('.sort button[aria-current]').count(), 1); ok('collection: one nav, custom sort menu at the start, no profile icon');
     await g.goto(U + '/products/wood'); assert(await g.locator('[data-add-button]').isDisabled()); assert.equal(await g.locator('.stk').count(), 0); ok('sold out cannot be added');
     await g.goto(U + '/'); await g.locator('[data-open=SearchModal]').click(); await g.locator('#SearchModalInput').fill('فانوس'); await g.waitForSelector('.predictive a'); ok('search suggests products');
     if (w < 1000) { await g.keyboard.press('Escape'); await g.locator('[data-open=MenuDrawer]').click(); await g.locator('#MenuDrawer .mobile-nav a').first().click(); await g.waitForURL('**/collections/lanterns'); ok('phone menu'); }
     er.forEach((e) => fail(`${w} ${e}`)); await c.close();
-  }
+  }));
 }
 
 /* The written rules in AI_INSTRUCTIONS.md that can be checked without Vondera. */

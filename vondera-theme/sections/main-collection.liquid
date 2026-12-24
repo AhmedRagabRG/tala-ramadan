@@ -11,8 +11,30 @@
     </header>
 
     <div class="toolbar">
-      <p class="muted" style="margin:0">{{ 'collections.count' | t: count: collection.products_count }}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+      <div class="toolbar__tools">
+        {%- if section.settings.show_sort and collection.sort_options.size > 0 -%}
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- assign sort_name = collection.sort_options.first.name -%}
+          {%- for option in collection.sort_options -%}{%- if option.value == sort_by -%}{%- assign sort_name = option.name -%}{%- endif -%}{%- endfor -%}
+          <form class="filters" method="get" action="{{ collection.url }}">
+            {%- for filter in collection.filters -%}
+              {%- if filter.type == 'price_range' -%}
+                {%- if filter.min_value.value -%}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value }}">{%- endif -%}
+                {%- if filter.max_value.value -%}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value }}">{%- endif -%}
+              {%- else -%}
+                {%- for value in filter.active_values -%}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{%- endfor -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <details class="sort">
+              <summary>{{ 'collections.sort_by' | t }}: <b>{{ sort_name | escape }}</b>{% render 'icon', name: 'chevron', class: 'icon-chevron' %}</summary>
+              <div class="filters__panel">
+                {%- for option in collection.sort_options -%}
+                  <button type="submit" name="sort_by" value="{{ option.value }}"{% if option.value == sort_by %} aria-current="true"{% endif %}>{{ option.name | escape }}{% if option.value == sort_by %}{% render 'icon', name: 'check' %}{% endif %}</button>
+                {%- endfor -%}
+              </div>
+            </details>
+          </form>
+        {%- endif -%}
         {%- if collection.filters.size > 0 -%}
           <form class="filters" method="get" action="{{ collection.url }}">
             {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
@@ -34,19 +56,8 @@
             {%- endfor -%}
           </form>
         {%- endif -%}
-        {%- if section.settings.show_sort and collection.sort_options.size > 0 -%}
-          <form class="toolbar__sort" method="get" action="{{ collection.url }}">
-            <label for="SortBy">{{ 'collections.sort_by' | t }}</label>
-            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-            <select id="SortBy" class="select" name="sort_by" data-autosubmit>
-              {%- for option in collection.sort_options -%}
-                <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
-              {%- endfor -%}
-            </select>
-            <noscript><button type="submit" class="button">{{ 'collections.apply' | t }}</button></noscript>
-          </form>
-        {%- endif -%}
       </div>
+      <p class="muted">{{ 'collections.count' | t: count: collection.products_count }}</p>
     </div>
 
     {%- if collection.products.size > 0 -%}
@@ -71,7 +82,7 @@
   "name": "Product grid",
   "settings": [
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
-    { "type": "link_list", "id": "menu", "label": "Category chips", "default": "main-menu" },
+    { "type": "link_list", "id": "menu", "label": "Category chips", "default": "main-menu", "info": "Phones and tablets only; wide screens show the top menu." },
     { "type": "checkbox", "id": "show_sort", "label": "Show sorting", "default": true },
     { "type": "checkbox", "id": "show_image", "label": "Show collection image", "default": false },
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true }

@@ -32,7 +32,6 @@
         "logo_position": "center",
         "menu": "main-menu",
         "sticky": true,
-        "show_account": true,
         "logo_height": 48
       }
     }

@@ -304,10 +304,6 @@
   });
 
   /* ---------- Small helpers ---------- */
-  document.addEventListener("change", (e) => {
-    if (e.target.matches("[data-autosubmit]")) e.target.form.submit();
-  });
-
   $$("[data-announcement]").forEach((bar) => {
     const items = $$(".announcement__item", bar);
     if (items.length < 2 || reduceMotion) { items.forEach((i) => i.classList.add("is-active")); if (items.length > 1) items.slice(1).forEach((i) => i.classList.remove("is-active")); return; }

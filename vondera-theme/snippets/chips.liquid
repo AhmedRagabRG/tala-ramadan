@@ -1,6 +1,7 @@
-{%- comment -%} Category chips from a menu. Params: menu (a linklist). {%- endcomment -%}
-{%- if menu.links.size > 0 -%}
-  <nav class="chips" aria-label="{{ 'header.main_menu' | t }}"><ul>
-    {%- for link in menu.links -%}<li><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>{%- endfor -%}
-  </ul></nav>
-{%- endif -%}
+{%- comment -%} Category chips from a menu, for screens where the top menu is folded away. Home and "shop all" are not categories. Params: menu (a linklist). {%- endcomment -%}
+{%- capture chips -%}
+  {%- for link in menu.links -%}
+    {%- unless link.url == routes.root_url or link.url == routes.all_products_collection_url or link.url == '#' -%}<li><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>{%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if chips != blank -%}<nav class="chips" aria-label="{{ 'header.main_menu' | t }}"><ul>{{ chips }}</ul></nav>{%- endif -%}

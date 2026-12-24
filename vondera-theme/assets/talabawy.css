@@ -246,7 +246,18 @@ body:has(.bb:not([hidden])) .ft,body:has(.stk) .ft{padding-bottom:76px}
 .tw .stall--page{padding-top:66px;min-height:50vh}
 .tw .stall--page h1{font-size:34px;font-weight:1000}
 .tw .stall--page .g{padding-inline:0}
-.tw .stall--page .toolbar{margin-bottom:16px}
+.tw .toolbar{margin-bottom:16px;gap:10px 16px}.tw .toolbar p{margin:0}
+.toolbar__tools{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.tw .filters summary{min-height:44px;padding:0 14px;border:2px solid var(--navy);border-radius:0;background:#fff;color:var(--navy);font-weight:700}
+.tw .filters summary:hover,.tw .filters [open]>summary{background:var(--navy);color:#fff}
+.filters summary .icon-chevron{transition:transform .2s}.filters [open]>summary .icon-chevron{transform:rotate(180deg)}
+.tw .filters__panel{padding:10px;border:2px solid var(--navy);border-radius:0;background:#fff;box-shadow:0 10px 24px rgb(20 38 77/.18)}
+.tw .sort .filters__panel{padding:0;min-width:max(100%,220px)}
+.sort button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.sort button+button{border-top:1px dashed var(--gold)}.sort button:hover,.sort button:focus-visible{background:var(--paper)}
+.sort button[aria-current]{color:var(--red);font-weight:800}.sort button .icon{width:18px;height:18px}
+@media(max-width:699px){.toolbar__tools,.toolbar__tools .filters{position:static}.tw .toolbar{position:relative}.tw .filters details{position:static}.tw .filters__panel{inset-inline:0;top:auto;margin-top:6px}.tw .filters summary{padding:0 10px;font-size:14px}}
+@media(min-width:1240px){.tw .chips{display:none}}
 .tw .chips ul{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:0 0 4px;list-style:none}
 .tw .chips a{display:flex;align-items:center;min-height:44px;padding:0 16px;white-space:nowrap;text-decoration:none;font-weight:800;border:2px solid var(--navy);background:var(--paper)}
 .tw .chips [aria-current]{background:var(--navy);color:#fff}

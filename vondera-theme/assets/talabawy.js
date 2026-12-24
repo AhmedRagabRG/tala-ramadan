@@ -88,6 +88,14 @@
     });
   }
 
+  /* ---------- Sort and filter panels: one open at a time ---------- */
+  const closePanels = (except) => $$(".toolbar details[open]").forEach((d) => { if (d !== except) d.open = false; });
+  document.addEventListener("click", (e) => closePanels(e.target.closest(".toolbar details")));
+  document.addEventListener("keydown", (e) => {
+    const open = e.key === "Escape" && $(".toolbar details[open]");
+    if (open) { open.open = false; $("summary", open).focus(); }
+  });
+
   /* ---------- Shop doors ---------- */
   document.addEventListener("click", (e) => {
     const door = e.target.closest("[data-door]");
