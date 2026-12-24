@@ -263,12 +263,14 @@
       {
         "type": "url",
         "id": "social_instagram",
-        "label": "Instagram"
+        "label": "Instagram",
+        "default": "https://www.instagram.com/talabawystore/"
       },
       {
         "type": "url",
         "id": "social_facebook",
-        "label": "Facebook"
+        "label": "Facebook",
+        "default": "https://www.facebook.com/talabawy/"
       },
       {
         "type": "url",

@@ -32,7 +32,7 @@ const fmt = (c) => (Number(c || 0) / 100).toLocaleString('en-US', { minimumFract
 const args = (a) => Object.fromEntries(a.filter(Array.isArray));
 const F = {
   asset_url: (f) => '/assets/' + f, image_url: (i) => (i && i.src) || i || '', money: (c) => fmt(c) + ' EGP', json: (v) => JSON.stringify(v === undefined ? null : v).replace(/</g, '\\u003c'),
-  handleize: (s) => String(s).toLowerCase().replace(/\W+/g, '-'), payment_button: () => '<div class="shopify-payment-button"><button type="submit" name="checkout" class="shopify-payment-button__button">اشتري دلوقتي</button></div>',
+  handleize: (s) => String(s).toLowerCase().replace(/\W+/g, '-'), payment_button: () => '',
   t(k, ...a) {
     const g = this.context.globals, find = (o) => String(k).split('.').reduce((x, y) => (x == null ? x : x[y]), o), p = args(a);
     let s = find(g._locale); if (s === undefined) { g._missing.add(k); return String(k); }
@@ -80,7 +80,7 @@ const change = (s, key, q) => { const id = String(key).split(':')[0]; s.lines = 
 function globals(s, url, tpl) {
   const { items, c } = store(s.empty), lang = s.lang, sc = json('config/settings_data.json').current, en = lang === 'en';
   const link = (title, u) => ({ title, url: u, links: [], active: url.pathname === u });
-  return { _locale: json(en ? 'locales/en.default.json' : 'locales/ar.json'), _missing: new Set(), settings: { ...sc, heading_font: { family: 'Cairo', fallback_families: 'sans-serif' }, body_font: { family: 'Cairo', fallback_families: 'sans-serif' } },
+  return { _locale: json(en ? 'locales/en.default.json' : 'locales/ar.json'), _missing: new Set(), settings: { ...Object.fromEntries(json('config/settings_schema.json').flatMap((g) => g.settings || []).filter((x) => x.id && x.default !== undefined).map((x) => [x.id, x.default])), ...sc, heading_font: { family: 'Cairo', fallback_families: 'sans-serif' }, body_font: { family: 'Cairo', fallback_families: 'sans-serif' } },
     shop: { name: 'Talabawy', customer_accounts_enabled: true, brand: {}, vondera: { cart: { free_shipping_goal: GOAL, notes: true }, social: { facebook: 'https://facebook.com', instagram: 'https://instagram.com' } } },
     routes: { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', search_url: '/search', predictive_search_url: '/search/suggest', product_recommendations_url: '/recommendations/products', all_products_collection_url: '/collections/all', account_url: '/profile', account_login_url: '/signin', account_register_url: '/signup', account_logout_url: '/logout', collections_url: '/collections' },
     request: { path: url.pathname }, localization: { language: { iso_code: lang }, available_languages: [{ iso_code: 'ar', endonym_name: 'العربية' }] }, cart: cartOf(s), customer: null,
@@ -115,7 +115,7 @@ http.createServer(async (req, res) => {
       else body = Object.fromEntries(new URLSearchParams(raw));
     }
     if (P.startsWith('/cart') && process.env.SLOW) await new Promise((r) => setTimeout(r, Math.random() * Number(process.env.SLOW))); // SLOW=600: uneven mobile connection
-    if (P === '/cart.js' && req.headers['sec-fetch-mode']) return J({ status: 404, message: 'Cart unavailable' }, 404); // as real stores answer; only test.js may read it
+    if (P === '/cart.js' && req.headers['sec-fetch-mode']) return J({ status: 404, message: 'Cart unavailable' }, 404); // as an offline Vondera store answers; only test.js may read it
     if (P === '/cart.js') return J(cartOf(s));
     if (P === '/cart/add.js' || P === '/cart/add') { const items = body.items || [{ id: body.id, quantity: body.quantity }]; const ok = items.every((i) => add(s, i.id, Number(i.quantity || 1))); return P.endsWith('.js') ? J(ok ? { items } : { status: 422, description: 'المنتج ده خلص' }, ok ? 200 : 422) : send(302, '', 'text/plain', { location: '/cart' }); }
     if (P === '/cart/change.js') { change(s, body.id, Number(body.quantity)); return J(cartOf(s)); }

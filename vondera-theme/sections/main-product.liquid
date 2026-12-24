@@ -89,7 +89,8 @@
                   <button type="submit" name="add" class="button button--full" data-add-button{% unless current_variant.available %} disabled{% endunless %}>
                     <span data-label>{%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
                   </button>
-                  {%- if current_variant.available -%}{{ form | payment_button }}{%- else -%}{{ form | payment_button | replace: 'class="shopify-payment-button"', 'class="shopify-payment-button" hidden' }}{%- endif -%}
+                  {%- comment -%} payment_button prints nothing on Vondera; theme.js adds the item and opens the checkout. {%- endcomment -%}
+                  <div class="shopify-payment-button"{% unless current_variant.available %} hidden{% endunless %}><button type="submit" name="checkout" class="shopify-payment-button__button">{{ 'products.buy_now' | t }}</button></div>
                   <p class="form-message form-message--error" data-form-message role="alert" hidden></p>
                 </div>
               {%- endform -%}

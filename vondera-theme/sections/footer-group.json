@@ -5,35 +5,18 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "shop": {
-          "type": "menu",
-          "settings": {
-            "heading": "الدكاكين",
-            "menu": "main-menu"
-          }
-        },
         "help": {
           "type": "menu",
           "settings": {
             "heading": "محتاج مساعدة؟",
             "menu": "footer"
           }
-        },
-        "social": {
-          "type": "social",
-          "settings": {
-            "heading": "تابعنا"
-          }
         }
       },
       "block_order": [
-        "shop",
-        "help",
-        "social"
+        "help"
       ],
-      "settings": {
-        "show_social": false
-      }
+      "settings": {}
     }
   },
   "order": [

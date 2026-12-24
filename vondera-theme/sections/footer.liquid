@@ -1,35 +1,39 @@
-<footer class="footer" style="{% if section.settings.color_background != blank %}--footer-bg: {{ section.settings.color_background }};{% endif %}{% if section.settings.color_text != blank %}--footer-text: {{ section.settings.color_text }};{% endif %}">
+<footer class="footer ft" style="{% if section.settings.color_background != blank %}--footer-bg: {{ section.settings.color_background }};{% endif %}{% if section.settings.color_text != blank %}--footer-text: {{ section.settings.color_text }};{% endif %}">
   <div class="kh" aria-hidden="true"></div>
   <div class="page-width">
-    <div class="footer__brand"><a href="{{ routes.root_url }}">{%- render 'wordmark' -%}</a>{%- if section.settings.tagline != blank -%}<p>{{ section.settings.tagline | escape }}</p>{%- endif -%}</div>
-    {%- if section.blocks.size > 0 -%}
-      <div class="footer__blocks">
-        {%- for block in section.blocks -%}
-          <div class="footer__block" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
-            {%- case block.type -%}
-              {%- when 'menu' -%}
-                {%- assign footer_menu = linklists[block.settings.menu] -%}
-                {%- if block.settings.heading != blank -%}<h2>{{ block.settings.heading | escape }}</h2>{%- endif -%}
-                <ul class="footer__links">
-                  {%- for link in footer_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
-                </ul>
-              {%- when 'text' -%}
-                {%- if block.settings.heading != blank -%}<h2>{{ block.settings.heading | escape }}</h2>{%- endif -%}
-                <div class="rte">{{ block.settings.text }}</div>
-              {%- when 'social' -%}
-                {%- capture social_links -%}{%- render 'social-links' -%}{%- endcapture -%}
-                {%- if social_links != blank -%}
-                  {%- if block.settings.heading != blank -%}<h2>{{ block.settings.heading | escape }}</h2>{%- endif -%}
-                  {{ social_links }}
-                {%- endif -%}
-            {%- endcase -%}
-          </div>
-        {%- endfor -%}
+    <div class="ft__top">
+      <div class="ft__brand">
+        <a href="{{ routes.root_url }}">{%- render 'wordmark' -%}</a>
+        {%- if section.settings.tagline != blank -%}<p>{{ section.settings.tagline | escape }}</p>{%- endif -%}
+        {%- if section.settings.show_social -%}{%- render 'social-links' -%}{%- endif -%}
       </div>
-    {%- endif -%}
-    <div class="footer__bottom">
-      <p style="margin:0">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}{% if section.settings.copyright != blank %} · {{ section.settings.copyright | escape }}{% endif %}</p>
-      {%- if section.settings.show_social -%}{%- render 'social-links' -%}{%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'menu' or block.type == 'text' -%}
+          <div class="ft__col" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}<h2>{{ block.settings.heading | escape }}</h2>{%- endif -%}
+            {%- if block.type == 'text' -%}
+              <div class="rte">{{ block.settings.text }}</div>
+            {%- else -%}
+              <ul class="ft__links" role="list">
+                {%- for link in linklists[block.settings.menu].links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if section.settings.whatsapp != blank or section.settings.email != blank -%}
+        <div class="ft__col ft__contact">
+          <h2>{{ 'footer.contact' | t }}</h2>
+          {%- if section.settings.whatsapp != blank -%}
+            <a class="ft__wa" href="https://wa.me/{{ section.settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' }}" target="_blank" rel="noopener">{%- render 'icon', name: 'whatsapp' -%}<span>{{ 'footer.whatsapp' | t }}</span><bdi dir="ltr">{{ section.settings.whatsapp | escape }}</bdi></a>
+          {%- endif -%}
+          {%- if section.settings.email != blank -%}<a class="ft__mail" href="mailto:{{ section.settings.email | escape }}" dir="ltr">{{ section.settings.email | escape }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="ft__bottom">
+      {%- render 'payments', cards: section.settings.show_cards -%}
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}{% if section.settings.copyright != blank %} · {{ section.settings.copyright | escape }}{% endif %}</p>
     </div>
   </div>
 </footer>
@@ -38,11 +42,14 @@
 {
   "name": "Footer",
   "class": "section-footer",
-  "max_blocks": 6,
+  "max_blocks": 3,
   "settings": [
     { "type": "text", "id": "tagline", "label": "Line under the name", "default": "من روح الخيامية وشارع المعز، لحد باب بيتك." },
-    { "type": "text", "id": "copyright", "label": "Copyright note" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "default": "+201299982648", "info": "With the country code." },
+    { "type": "text", "id": "email", "label": "Email", "default": "talabawystore@gmail.com" },
     { "type": "checkbox", "id": "show_social", "label": "Show social icons", "default": true, "info": "Links come from Theme settings › Social media, or the store's social links." },
+    { "type": "checkbox", "id": "show_cards", "label": "Show Visa and Mastercard", "default": true, "info": "Turn off if your checkout doesn't take cards. The cash badge follows Theme settings › cash on delivery." },
+    { "type": "text", "id": "copyright", "label": "Copyright note" },
     { "type": "color", "id": "color_background", "label": "Background" },
     { "type": "color", "id": "color_text", "label": "Text" }
   ],
@@ -50,20 +57,16 @@
     {
       "type": "menu", "name": "Menu",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "محتاج مساعدة؟" },
         { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
       ]
     },
     {
       "type": "text", "name": "Text",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "About us" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "عن طلباوي" },
         { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell customers about your store and what makes it different.</p>" }
       ]
-    },
-    {
-      "type": "social", "name": "Social icons", "limit": 1,
-      "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Follow us" }]
     }
   ]
 }

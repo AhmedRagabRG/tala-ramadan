@@ -57,7 +57,8 @@
     "sample": "One of your products",
     "home": "Home",
     "breadcrumb": "Breadcrumb",
-    "open": "Open product"
+    "open": "Open product",
+    "buy_now": "Buy it now"
   },
   "collections": {
     "count": {
@@ -200,5 +201,11 @@
       "city": "City",
       "save_address": "Save address"
     }
+  },
+  "footer": {
+    "contact": "Contact us",
+    "whatsapp": "WhatsApp",
+    "payments": "Ways to pay",
+    "cod": "Cash on delivery"
   }
 }

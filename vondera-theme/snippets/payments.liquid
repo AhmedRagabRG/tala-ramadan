@@ -1,0 +1,8 @@
+{%- comment -%} Card logos and the cash badge. Params: cards (true shows Visa and Mastercard). {%- endcomment -%}
+<ul class="pay" role="list" aria-label="{{ 'footer.payments' | t }}">
+  {%- if cards -%}
+    <li><img src="{{ 'pay-visa.svg' | asset_url }}" alt="Visa" width="44" height="28" loading="lazy"></li>
+    <li><img src="{{ 'pay-mastercard.svg' | asset_url }}" alt="Mastercard" width="44" height="28" loading="lazy"></li>
+  {%- endif -%}
+  {%- if settings.show_cod_note -%}<li class="pay__cod">{%- render 'icon', name: 'cash' -%}{{ 'footer.cod' | t }}</li>{%- endif -%}
+</ul>

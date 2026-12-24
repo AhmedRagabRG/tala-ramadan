@@ -42,6 +42,8 @@ async function journey(b) {
     const cart = async () => (await c.request.get(U + '/cart.js')).json(), ok = (m) => { n++; console.log(`ok ${w} ${m}`); };
     const card = (h) => g.locator(`#market [data-panel]:not([hidden]) [data-product-id="Product_${h}"][data-quick-add]`);
     await g.goto(U + '/', { waitUntil: 'networkidle' });
+    const foot = await g.evaluate(() => { const f = document.querySelector('footer'), wa = f.querySelector('.ft__wa'); return { h: f.offsetHeight, links: [...f.querySelectorAll('a')].map((x) => x.href).join(' '), pay: [...f.querySelectorAll('.pay img')].map((x) => x.alt).join(), readable: getComputedStyle(wa).color !== getComputedStyle(wa).backgroundColor }; });
+    assert.match(foot.links, /wa\.me\/201299982648/); assert.match(foot.links, /mailto:talabawystore@gmail\.com/); assert.match(foot.links, /facebook\.com\/talabawy/); assert.match(foot.links, /instagram\.com\/talabawystore/); assert.equal(foot.pay, 'Visa,Mastercard'); assert(foot.readable); assert(foot.h < (w < 700 ? 480 : 260), 'footer height ' + foot.h); ok('footer: contact, social, payment logos, compact');
     const visible = await g.locator('#market [data-panel=all] [data-quick-add]').count(); assert.equal(visible, 20); ok('all 20 products can be bought from the homepage');
     await card('crescent').locator('.ab').click(); await g.waitForSelector('#Toast.on'); assert.equal((await cart()).items[0].quantity, 1);
     await card('crescent').locator('[data-step="1"]').click(); await g.waitForFunction(() => document.querySelector('#market [data-panel=all] [data-product-id=Product_crescent][data-quick-add] [data-stepper] b').textContent === '٢'); assert.equal((await cart()).total_price, 59000); ok('quick add, then the stepper');

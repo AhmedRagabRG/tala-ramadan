@@ -113,7 +113,7 @@
     });
   }
   /* The rendered cart section is the one source for the drawer, the count and the cart data:
-     GET /cart.js answers 404 "Cart unavailable" on real stores. */
+     one request, and it also works while a store is offline, when GET /cart.js answers 404. */
   async function refreshCartDrawer() {
     try {
       const res = await fetch(`${routes.cart}?section_id=cart-drawer`, { headers: { Accept: "text/html" }, cache: "no-store" });

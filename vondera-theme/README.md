@@ -3,6 +3,7 @@
 The "Authentic Egyptian Ramadan" design as a Liquid theme. It starts from Vondera's starter theme (MIT); Talabawy's own
 parts are `sections/tw-*`, `assets/talabawy.*`, the product, cart and header/footer sections, and most snippets.
 Cairo is bundled under the SIL Open Font License (`FONT-LICENSE.txt`).
+Card logos: activemerchant/payment_icons (MIT, Copyright 2015 Shopify Inc). Social glyphs: simple-icons (CC0).
 
 ## Set up the store
 
